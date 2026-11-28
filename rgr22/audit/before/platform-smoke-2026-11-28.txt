@@ -1,0 +1,3 @@
+Health endpoint reachable, no default IPv4 route
+rgr22-a-1795867032-225: registration 302, login 302, authenticated mailbox count 200, platform admin denied 403
+rgr22-b-1795867032-225: registration 302, login 302, authenticated mailbox count 200, platform admin denied 403

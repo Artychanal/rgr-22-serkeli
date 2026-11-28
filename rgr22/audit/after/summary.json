@@ -1,0 +1,48 @@
+{
+  "baseline": "7e198f39189f33e1912f7cbb60e24e42635ca06a",
+  "fixed": "08868c3d84f473264b263a136be36c6c1fb3b646",
+  "mode": "rgr22.hardened=true",
+  "date": "2026-11-09",
+  "regression_before": {
+    "tests": 20,
+    "passed": 5,
+    "failed": 15
+  },
+  "regression_after": {
+    "tests": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "total_after": {
+    "tests": 26,
+    "failed": 0,
+    "skipped": 0
+  },
+  "http": {
+    "V-01": 403,
+    "V-02": 403,
+    "V-03": 403,
+    "V-04": 403,
+    "V-05": 400,
+    "script_exit": 0
+  },
+  "scans": {
+    "semgrep": [
+      19,
+      19
+    ],
+    "gitleaks_source_snapshots": [
+      24,
+      24
+    ],
+    "trivy": [
+      55,
+      55
+    ],
+    "sbom_components": [
+      193,
+      193
+    ]
+  },
+  "jar_sha256": "db4ed1f36f72df53907937318429c0002311be7162197c41e0a959ceb417766c"
+}

@@ -1,0 +1,121 @@
+{
+  "rules": [
+    {
+      "id": "rgr22-v01-missing-rejection",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Targeted educational audit: review the indicated operation and its optional hardened guard.",
+      "metadata": {
+        "purpose": "Supplementary syntactic guard-presence audit; not a proof of whole-program safety"
+      },
+      "patterns": [
+        {
+          "pattern": "public AttackResult completed(...) { ... new UserProfile($ID); ... }"
+        },
+        {
+          "pattern-not": "public AttackResult completed(...) { ... throw new ResponseStatusException(...); ... }"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/IDORViewOtherProfile.java"
+        ]
+      }
+    },
+    {
+      "id": "rgr22-v02-missing-rejection",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Targeted educational audit: review the indicated operation and its optional hardened guard.",
+      "metadata": {
+        "purpose": "Supplementary syntactic guard-presence audit; not a proof of whole-program safety"
+      },
+      "patterns": [
+        {
+          "pattern": "public AttackResult completed(...) { ... $P.setRole(...); ... }"
+        },
+        {
+          "pattern-not": "public AttackResult completed(...) { ... throw new ResponseStatusException(...); ... }"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/IDOREditOtherProfile.java"
+        ]
+      }
+    },
+    {
+      "id": "rgr22-v03-missing-admin-call",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Targeted educational audit: review the indicated operation and its optional hardened guard.",
+      "metadata": {
+        "purpose": "Supplementary syntactic guard-presence audit; not a proof of whole-program safety"
+      },
+      "patterns": [
+        {
+          "pattern": "public ResponseEntity<List<DisplayUser>> usersService(...) { ... }"
+        },
+        {
+          "pattern-not": "public ResponseEntity<List<DisplayUser>> usersService(...) { ... requireAdmin(...); ... }"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/MissingFunctionACUsers.java"
+        ]
+      }
+    },
+    {
+      "id": "rgr22-v04-missing-admin-call",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Targeted educational audit: review the indicated operation and its optional hardened guard.",
+      "metadata": {
+        "purpose": "Supplementary syntactic guard-presence audit; not a proof of whole-program safety"
+      },
+      "patterns": [
+        {
+          "pattern": "public User addUser(...) { ... $R.save(...); ... }"
+        },
+        {
+          "pattern-not": "public User addUser(...) { ... requireAdmin(...); ... }"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/MissingFunctionACUsers.java"
+        ]
+      }
+    },
+    {
+      "id": "rgr22-v05-raw-query-and-decoded-parameter",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Targeted educational audit: review the indicated operation and its optional hardened guard.",
+      "metadata": {
+        "purpose": "Supplementary syntactic guard-presence audit; not a proof of whole-program safety"
+      },
+      "patterns": [
+        {
+          "pattern": "public ResponseEntity<?> getProfilePicture(HttpServletRequest $REQ) { ... $REQ.getQueryString(); ... $REQ.getParameter(\"id\"); ... }"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/ProfileUploadRetrieval.java"
+        ]
+      }
+    }
+  ]
+}

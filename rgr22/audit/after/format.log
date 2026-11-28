@@ -1,0 +1,32 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/C:/Dev/cyber-security-rgr/.maven-cache/wrapper/dists/apache-maven-3.9.9-bin/4nf9hui3q3djbarqar9g711ggc/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Dev/cyber-security-rgr/.maven-cache/wrapper/dists/apache-maven-3.9.9-bin/4nf9hui3q3djbarqar9g711ggc/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< org.owasp.webgoat:webgoat >----------------------
+[INFO] Building WebGoat 2026.5
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotless:3.10.3:apply (default-cli) @ webgoat ---
+[INFO] Index file corresponds to a different configuration of the plugin. Either the plugin version or its configuration has changed. Fallback to an empty index
+[INFO] clean file: C:\Dev\cyber-security-rgr\webgoat\src\test\java\org\owasp\webgoat\lessons\rgr22\Rgr22AccessControlTest.java
+[INFO] clean file: C:\Dev\cyber-security-rgr\webgoat\src\test\java\org\owasp\webgoat\lessons\rgr22\Rgr22HardenedMvcTest.java
+[INFO] Spotless.Format is keeping 482 files clean - 2 were changed to be clean, 480 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 482 files clean - 0 were changed to be clean, 0 were already clean, 482 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- spotless:3.10.3:check (default-cli) @ webgoat ---
+[INFO] Spotless.Format is keeping 482 files clean - 0 needs changes to be clean, 0 were already clean, 482 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 482 files clean - 0 needs changes to be clean, 0 were already clean, 482 were skipped because caching determined they were already clean
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.718 s
+[INFO] Finished at: 2026-11-09T17:51:14+02:00
+[INFO] ------------------------------------------------------------------------

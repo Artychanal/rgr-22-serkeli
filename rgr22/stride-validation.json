@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "reviewed_at": "2026-11-28",
+  "dfd_objects": 14,
+  "category_checks": 84,
+  "applicable": 47,
+  "not_applicable": 37,
+  "coverage": "Each E1/P1/P2/D1-D3/F1-F8 checked for all S/T/R/I/D/E categories",
+  "new_dynamic_tests": 0
+}

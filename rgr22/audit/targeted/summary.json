@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-28",
+  "semgrep_version": "1.183.0",
+  "files_per_snapshot": 4,
+  "rules": 5,
+  "before_findings": 5,
+  "after_findings": 1,
+  "per_rule": {
+    "rgr22-v01-missing-rejection": {
+      "before": 1,
+      "after": 0
+    },
+    "rgr22-v02-missing-rejection": {
+      "before": 1,
+      "after": 0
+    },
+    "rgr22-v03-missing-admin-call": {
+      "before": 1,
+      "after": 0
+    },
+    "rgr22-v04-missing-admin-call": {
+      "before": 1,
+      "after": 0
+    },
+    "rgr22-v05-raw-query-and-decoded-parameter": {
+      "before": 1,
+      "after": 1
+    }
+  },
+  "limitations": "V01–V04 rules inspect guard presence, not unconditional enforcement. V05 still matches the deliberately preserved baseline branch. No claim of 5→0 or removal of every vulnerable branch.",
+  "source_mapping": "Base Semgrep SAST-09 maps to V-05. V-01–V-04 were found by manual analysis; the supplementary rules were added afterwards."
+}

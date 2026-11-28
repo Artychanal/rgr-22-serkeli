@@ -1,0 +1,39 @@
+{
+  "total": 98,
+  "counts": {
+    "Semgrep": {
+      "TP": 18,
+      "FP": 1
+    },
+    "Gitleaks": {
+      "TP_fixture": 22,
+      "FP": 2
+    },
+    "Trivy": {
+      "TP_version": 55
+    }
+  },
+  "sca_applicability": {
+    "selected_path_not_found": 14,
+    "runtime_validation_pending": 23,
+    "documented_precondition_absent": 18
+  },
+  "unique_source_bindings": 98,
+  "missing_source_bindings": 0,
+  "raw_reports_modified": false,
+  "secret_values_included": false,
+  "new_dynamic_cve_tests": 0,
+  "raw_report_sha256": {
+    "before/semgrep.json": "df387e3fc98ee5c7de3c974d294ebce9ad2966d1cbb91f9665f9ee087a7a750d",
+    "before/gitleaks.json": "92950c5b4f1b0bdf8c293bb5ab7e82b56d35336a88345c3c7fcc0cad7d6c81ee",
+    "before/trivy-sca.json": "3d33337cd8e37faae78f9a59ea41b31a16f5c962b6177273b318ffd6afb14497",
+    "after/semgrep.json": "5ae52a46decbe3d1ffc883910ca7981db2cf86ad48479ccda4e60eca416874c6",
+    "after/gitleaks.json": "b43552c9e369cb6dbef943de5c9e43f631eabb9acd849eba2aa036f1f138feff",
+    "after/trivy-sca.json": "bdb587f1375d89a5decac26cb10b8a68dde14e179c0bf13cf4a2feaa1d931d6a"
+  },
+  "validation_status": "PASS",
+  "validation_command": "python validate-triage.py",
+  "before_after_occurrences_equal": true,
+  "normalization": "Semgrep: прибрано лише префікси шляху rule YAML out. / rgr22.audit.before.; Gitleaks: прибрано лише /snapshot/. Сирі звіти збережено.",
+  "runtime_review": "Container Temurin Java 25.0.5 and assembled target/webgoat-2026.5.jar inspected on 2026-11-28; this is not a fresh scanner run."
+}
