@@ -23,7 +23,7 @@
 
 ```powershell
 .\mvnw.cmd '-DskipTests' package
-.\mvnw.cmd '-Dtest=Rgr22AccessControlTest,Rgr22HardenedMvcTest,MissingFunctionACUsersTest,ProfileUploadRetrievalTest' test
+.\mvnw.cmd '-Dtest=Rgr22AccessControlTest,Rgr22HardenedMvcTest,Rgr22LiveHttpStateTest,MissingFunctionACUsersTest,ProfileUploadRetrievalTest' test
 docker build -t webgoat-rgr22-hardened:latest .
 docker compose -f rgr22/compose.hardened.yaml up -d --wait
 ```
@@ -36,8 +36,10 @@ docker compose -f rgr22/compose.hardened.yaml up -d --wait
 
 Виправлення V-01–V-05 діють лише при `rgr22.hardened=true`, що ввімкнено в `compose.hardened.yaml`. Стандартні уроки та інші навмисні вразливості WebGoat збережено.
 
-Збережені результати від 09.11.2026: однакові 20 адресних перевірок – 5 PASS / 15 FAIL до, 20 PASS після; кінцевий набір – 26 тестів без помилок. Основні скани: Semgrep 19 → 19, Gitleaks 24 → 24, Trivy 55 → 55. Додаткові цільові правила від 28.11.2026: 5 → 1; вони перевіряють наявність захисних блоків, а не доводять безумовну авторизацію. Дані та обмеження збережено у відповідних звітах.
+Збережені результати від 09.11.2026: однакові 20 адресних перевірок – 5 PASS / 15 FAIL до, 20 PASS після; набір того дня – 26 тестів без помилок. Основні скани: Semgrep 19 → 19, Gitleaks 24 → 24, Trivy 55 → 55. Додаткові цільові правила від 28.11.2026: 5 → 1; вони перевіряють наявність захисних блоків, а не доводять безумовну авторизацію. Дані та обмеження збережено у відповідних звітах.
 
 ## Походження
 
 Основа – [OWASP WebGoat](https://github.com/WebGoat/WebGoat), початковий коміт `7e198f39189f33e1912f7cbb60e24e42635ca06a`. У цьому репозиторії опубліковано окремий знімок коду РГР; історія локальних комітів наведена як provenance, патч збережено в `rgr22/audit/after/fixes.patch`. Ліцензія та авторські повідомлення WebGoat збережені у [LICENSE.txt](LICENSE.txt) і [COPYRIGHT.txt](COPYRIGHT.txt).
+
+Повторна регресія від 28.11.2026: **28 тестів без невдач, помилок і пропусків**, усі виконано в Linux-контейнері без мережі. Два нові тести підтверджують незмінність стану після HTTP-відмов V-02 і V-04 та дозволений запис у тій самій схемі. [Методика, журнали й XML](rgr22/audit/after/live-http-state/README.md).

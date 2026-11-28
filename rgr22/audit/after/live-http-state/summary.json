@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-28",
+  "status": "PASS",
+  "full_suite": {
+    "runtime": "Linux Docker eclipse-temurin:25-jdk-noble, Java 25.0.5",
+    "network": "none",
+    "published_ports": [],
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": [
+      {
+        "class_name": "org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class_name": "org.owasp.webgoat.lessons.rgr22.Rgr22HardenedMvcTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class_name": "org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class_name": "org.owasp.webgoat.lessons.missingac.MissingFunctionACUsersTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class_name": "org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "finished_at": "[INFO] Finished at: 2026-11-28T15:58:25Z"
+  },
+  "separate_live_http_run": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "finished_at": "2026-11-28T13:22:21Z",
+    "evidence": "container/"
+  },
+  "compilation": "Native Windows JDK 25.0.2; cached Maven dependencies; execution in Linux container",
+  "state_observation": {
+    "V-02": "same authenticated HttpSession and LessonSession, both pre-existing profile snapshots and object identities",
+    "V-04": "both POST routes, real DataSource, explicit schema of authenticated actor, full table equality after each 403",
+    "positive_control": "same actor/schema: permitted HTTP read/write 200, allowed_rows=1, forbidden_rows=0"
+  },
+  "mocked_boundary": "Unrelated OAuth ClientRegistrationRepository only; no mocked controllers, Spring Security, sessions, or DataSource",
+  "sha256": {
+    "src/test/java/org/owasp/webgoat/lessons/rgr22/Rgr22LiveHttpStateTest.java": "e82102e843e1d43de2244db8ef570e2a91c2309e6e6aa591c2b3dd017d4a5c19",
+    "rgr22/audit/after/live-http-state/compile.log": "493c5d6b026027173cb2174731202f9d5dbfc3a9e502c9f83237e722605e342f",
+    "rgr22/audit/after/live-http-state/state-checks.txt": "f145a5da391dfe794d3b81159b1d60a31f92691c8485fda2d0eb6c54bd7f1514",
+    "rgr22/audit/after/live-http-state/container/maven.log": "0a8c1361c1e201353d1644d2449c780ba9bce039401bd0ee76e891d18f9a9d75",
+    "rgr22/audit/after/live-http-state/container/org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest.txt": "1bf0d6e59a760a8172264b0ce80cf8e25ab5719d7158b2259ef3158b56591609",
+    "rgr22/audit/after/live-http-state/container/TEST-org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest.xml": "cd210b7cb1209c00344592db0051d08843609f60bfdbb1d6cc01c2c9fc03e84a",
+    "rgr22/audit/after/live-http-state/full-suite/maven.log": "3d3682b39aeb7adcedf85201e774519e7a80d799eb6386079a03b54eaa7695a2",
+    "rgr22/audit/after/live-http-state/full-suite/org.owasp.webgoat.lessons.missingac.MissingFunctionACUsersTest.txt": "90c7b6cbec10e2abd084277bb8d16ecf029c23ec19e2085954266c0d1395fdde",
+    "rgr22/audit/after/live-http-state/full-suite/org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest.txt": "9432498457abddbe653c7f1423ea3410e0613710dd7336b724714a71e4ab9d35",
+    "rgr22/audit/after/live-http-state/full-suite/org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.txt": "f3157f6e6c8a04cc6aa07edcefeb21159e42a6468a41e200369d16ae88fab779",
+    "rgr22/audit/after/live-http-state/full-suite/org.owasp.webgoat.lessons.rgr22.Rgr22HardenedMvcTest.txt": "609fa817a8ea202591601971b42ac06f3c596c52045f8a3a94de35e91b826a06",
+    "rgr22/audit/after/live-http-state/full-suite/org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest.txt": "da228cf0b908e15869dc03b1721161546a2ae644bd8f79eba34d1bd085799e0a",
+    "rgr22/audit/after/live-http-state/full-suite/TEST-org.owasp.webgoat.lessons.missingac.MissingFunctionACUsersTest.xml": "9f72e75f784964a04e485c55c518cb05b17d2ba1e6009b1643aa17fb4a32560b",
+    "rgr22/audit/after/live-http-state/full-suite/TEST-org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest.xml": "14267fe599c232ef91c0a80f573bf42d3ac6b67a18d5b6738553a82f5dd51612",
+    "rgr22/audit/after/live-http-state/full-suite/TEST-org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.xml": "ed669705853bef8bee4416081e64aadab1888f3ff7430a808f2c7e3de3d9c9a7",
+    "rgr22/audit/after/live-http-state/full-suite/TEST-org.owasp.webgoat.lessons.rgr22.Rgr22HardenedMvcTest.xml": "ca57a57579c2bcb798a97a8997a3e4726d4ebecdb28285e4ef456fef7c40ed90",
+    "rgr22/audit/after/live-http-state/full-suite/TEST-org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest.xml": "d256a08b280b03e7b4a10652e285fb84c046b42c636b09accfe7422930cb00b7"
+  }
+}

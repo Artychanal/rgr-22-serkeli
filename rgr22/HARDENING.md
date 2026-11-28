@@ -21,7 +21,7 @@
 ## Перевірки
 
 ```powershell
-.\mvnw.cmd '-Dtest=Rgr22AccessControlTest,Rgr22HardenedMvcTest,MissingFunctionACUsersTest,ProfileUploadRetrievalTest' test
+.\mvnw.cmd '-Dtest=Rgr22AccessControlTest,Rgr22HardenedMvcTest,Rgr22LiveHttpStateTest,MissingFunctionACUsersTest,ProfileUploadRetrievalTest' test
 ```
 
 20 адресних перевірок охоплюють відмови, незмінність стану після відмови,
@@ -30,6 +30,29 @@
 конфігурації, обробкою поточної ідентичності та навчальною БД.
 П'ять початкових тестів перевіряють збереження стандартних уроків.
 Звіти запуску містяться в `audit/before/tests/` та `audit/after/`.
+
+Дві додаткові перевірки `Rgr22LiveHttpStateTest` надсилають запити через
+справжній HTTP до вбудованого Tomcat. Після відмов V-02 перевіряється стан
+тієї самої HttpSession, а після обох POST V-04 – повний знімок таблиці у
+схемі поточного користувача через справжній DataSource. Позитивний контроль
+підтверджує дозволений запис у тій самій схемі. Контролери, авторизацію,
+сесії й БД не замінено моками; замінено лише невикористаний OAuth-клієнт.
+Опис і фактичні журнали: [audit/after/live-http-state](audit/after/live-http-state).
+
+Для Windows доступний запуск з попередньо завантаженими Maven-залежностями
+й образом `eclipse-temurin:25-jdk-noble`:
+
+```powershell
+.\rgr22\verify-live-http.ps1 -MavenCache C:/path/to/maven-cache
+```
+
+Потрібні локальний JDK 25 і Docker. Сценарій компілює тести локально та
+виконує набір у Linux-контейнері з `--network none`, без опублікованих портів.
+Кеш повинен містити `repository/` і `wrapper/dists/` Maven 3.9.9. Без
+`-MavenCache` використовується `MAVEN_USER_HOME`, сусідній `.maven-cache`
+або `%USERPROFILE%/.m2`. Для вже скомпільованого коду є `-SkipCompile`.
+Журнал повтору: `target/rgr22-live-http/maven.log`; збережені докази не
+перезаписуються. Інші ОС можуть виконати наведений вище Maven-тест напряму.
 
 ## Окремий виправлений стенд
 
