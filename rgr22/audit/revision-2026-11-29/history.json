@@ -7,5 +7,8 @@
   "remote_branch": "review-2026-11-29",
   "repository": "https://github.com/Artychanal/rgr-22-serkeli",
   "baseline_source_tree": "05fa5000fc5076dfafc6dcc99bdb53d846d7a8f4",
-  "reconstructed_baseline_tree": "05fa5000fc5076dfafc6dcc99bdb53d846d7a8f4"
+  "reconstructed_baseline_tree": "05fa5000fc5076dfafc6dcc99bdb53d846d7a8f4",
+  "publication_status": "published",
+  "published_branch_url": "https://github.com/Artychanal/rgr-22-serkeli/tree/review-2026-11-29",
+  "verified_initial_remote_head": "d9a9a0eb4175e18a5ee3fc577e00bd9f76df31cb"
 }
