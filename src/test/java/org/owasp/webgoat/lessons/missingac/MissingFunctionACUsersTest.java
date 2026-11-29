@@ -15,6 +15,7 @@ import org.owasp.webgoat.container.plugins.LessonTest;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+@org.springframework.test.context.TestPropertySource(properties = "rgr22.hardened=false")
 class MissingFunctionACUsersTest extends LessonTest {
 
   @BeforeEach

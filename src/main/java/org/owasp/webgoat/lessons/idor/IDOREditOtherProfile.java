@@ -11,6 +11,9 @@ import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
 import org.owasp.webgoat.container.session.LessonSession;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -31,6 +34,10 @@ import org.springframework.web.bind.annotation.RestController;
 })
 public class IDOREditOtherProfile implements AssignmentEndpoint {
 
+  @Value("${rgr22.hardened:true}")
+  private boolean hardened;
+
+
   private final LessonSession userSessionData;
 
   public IDOREditOtherProfile(LessonSession lessonSession) {
@@ -41,6 +48,30 @@ public class IDOREditOtherProfile implements AssignmentEndpoint {
   @ResponseBody
   public AttackResult completed(
       @PathVariable("userId") String userId, @RequestBody UserProfile userSubmittedProfile) {
+
+    if (hardened) {
+      String authenticatedId = (String) userSessionData.getValue("idor-authenticated-user-id");
+      if (!"tom".equals(userSessionData.getValue("idor-authenticated-as"))
+          || authenticatedId == null || !authenticatedId.equals(userId)) {
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+      }
+      if (userSubmittedProfile.getUserId() != null
+          && !authenticatedId.equals(userSubmittedProfile.getUserId())) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+      }
+      Object saved = userSessionData.getValue("idor-updated-own-profile");
+      UserProfile profile = saved instanceof UserProfile p ? p : new UserProfile(authenticatedId);
+      if (userSubmittedProfile.isAdmin()
+          || userSubmittedProfile.getRole() != profile.getRole()) {
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+      }
+      if (userSubmittedProfile.getColor() == null || userSubmittedProfile.getColor().isBlank()) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+      }
+      profile.setColor(userSubmittedProfile.getColor());
+      userSessionData.setValue("idor-updated-own-profile", profile);
+      return success(this).output(profile.profileToMap().toString()).build();
+    }
 
     String authUserId = (String) userSessionData.getValue("idor-authenticated-user-id");
     // this is where it starts ... accepting the user submitted ID and assuming it will be the same

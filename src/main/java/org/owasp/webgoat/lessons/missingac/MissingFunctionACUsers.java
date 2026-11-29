@@ -10,10 +10,14 @@ import static org.owasp.webgoat.lessons.missingac.MissingFunctionAC.PASSWORD_SAL
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.owasp.webgoat.container.CurrentUsername;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.owasp.webgoat.container.users.WebGoatUser;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,14 +28,19 @@ import org.springframework.web.servlet.ModelAndView;
 
 /** Created by jason on 1/5/17. */
 @Controller
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Slf4j
 public class MissingFunctionACUsers {
+
+  @Value("${rgr22.hardened:true}")
+  private boolean hardened;
+
 
   private final MissingAccessControlUserRepository userRepository;
 
   @GetMapping(path = {"access-control/users"})
-  public ModelAndView listUsers() {
+  public ModelAndView listUsers(@CurrentUsername String username) {
+    requireAdmin(username);
 
     ModelAndView model = new ModelAndView();
     model.setViewName("list_users");
@@ -51,7 +60,8 @@ public class MissingFunctionACUsers {
       path = {"access-control/users"},
       consumes = "application/json")
   @ResponseBody
-  public ResponseEntity<List<DisplayUser>> usersService() {
+  public ResponseEntity<List<DisplayUser>> usersService(@CurrentUsername String username) {
+    requireAdmin(username);
     return ResponseEntity.ok(
         userRepository.findAllUsers().stream()
             .map(user -> new DisplayUser(user, PASSWORD_SALT_SIMPLE))
@@ -63,6 +73,11 @@ public class MissingFunctionACUsers {
       consumes = "application/json")
   @ResponseBody
   public ResponseEntity<List<DisplayUser>> usersFixed(@CurrentUsername String username) {
+    if (hardened) {
+      requireAdmin(username);
+      return ResponseEntity.ok(userRepository.findAllUsers().stream()
+          .map(user -> new DisplayUser(user, PASSWORD_SALT_ADMIN)).collect(Collectors.toList()));
+    }
     var currentUser = userRepository.findByUsername(username);
     if (currentUser != null && currentUser.isAdmin()) {
       return ResponseEntity.ok(
@@ -78,7 +93,8 @@ public class MissingFunctionACUsers {
       consumes = "application/json",
       produces = "application/json")
   @ResponseBody
-  public User addUser(@RequestBody User newUser) {
+  public User addUser(@RequestBody User newUser, @CurrentUsername String username) {
+    requireAdmin(username);
     try {
       userRepository.save(newUser);
       return newUser;
@@ -91,5 +107,16 @@ public class MissingFunctionACUsers {
     // "application/json", produces = "application/json")
     // TODO implement delete method with id param and authorization
 
+  }
+  private void requireAdmin(String username) {
+    if (hardened) {
+      var authentication = SecurityContextHolder.getContext().getAuthentication();
+      if (authentication == null || !authentication.isAuthenticated()
+          || username == null || !username.equals(authentication.getName())
+          || authentication.getAuthorities().stream()
+              .noneMatch(authority -> WebGoatUser.ROLE_ADMIN.equals(authority.getAuthority()))) {
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+      }
+    }
   }
 }

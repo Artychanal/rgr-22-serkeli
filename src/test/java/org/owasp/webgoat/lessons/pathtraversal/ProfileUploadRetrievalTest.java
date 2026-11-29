@@ -25,6 +25,7 @@ import org.springframework.security.core.token.Sha512DigestUtils;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 @WithWebGoatUser
+@org.springframework.test.context.TestPropertySource(properties = "rgr22.hardened=false")
 class ProfileUploadRetrievalTest extends LessonTest {
 
   @BeforeEach

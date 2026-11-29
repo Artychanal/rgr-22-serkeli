@@ -24,8 +24,9 @@ import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.token.Sha512DigestUtils;
@@ -48,6 +49,10 @@ import org.springframework.web.bind.annotation.RestController;
 })
 @Slf4j
 public class ProfileUploadRetrieval implements AssignmentEndpoint {
+
+  @Value("${rgr22.hardened:true}")
+  private boolean hardened;
+
   private final File catPicturesDirectory;
 
   public ProfileUploadRetrieval(@Value("${webgoat.server.directory}") String webGoatHomeDirectory) {
@@ -90,6 +95,28 @@ public class ProfileUploadRetrieval implements AssignmentEndpoint {
   @GetMapping("/PathTraversal/random-picture")
   @ResponseBody
   public ResponseEntity<?> getProfilePicture(HttpServletRequest request) {
+    if (hardened) {
+      String id = request.getParameter("id");
+      if (id != null && !id.matches("[0-9]{1,9}")) {
+        return ResponseEntity.badRequest().build();
+      }
+      int pictureId = id == null ? RandomUtils.nextInt(1, 11) : Integer.parseInt(id);
+      if (pictureId < 1 || pictureId > 10) {
+        return ResponseEntity.notFound().build();
+      }
+      try {
+        var base = catPicturesDirectory.toPath().toRealPath();
+        var picture = base.resolve(pictureId + ".jpg").toRealPath();
+        if (!picture.startsWith(base) || !Files.isRegularFile(picture)) {
+          return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG)
+            .body(Base64.getEncoder().encode(Files.readAllBytes(picture)));
+      } catch (IOException ex) {
+        return ResponseEntity.notFound().build();
+      }
+    }
+
     var queryParams = request.getQueryString();
     if (queryParams != null && (queryParams.contains("..") || queryParams.contains("/"))) {
       return ResponseEntity.badRequest()

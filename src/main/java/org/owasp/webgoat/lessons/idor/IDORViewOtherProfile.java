@@ -11,6 +11,9 @@ import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
 import org.owasp.webgoat.container.assignments.AttackResult;
 import org.owasp.webgoat.container.session.LessonSession;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -30,6 +33,10 @@ import org.springframework.web.bind.annotation.RestController;
 })
 public class IDORViewOtherProfile implements AssignmentEndpoint {
 
+  @Value("${rgr22.hardened:true}")
+  private boolean hardened;
+
+
   private final LessonSession userSessionData;
 
   public IDORViewOtherProfile(LessonSession userSessionData) {
@@ -41,6 +48,17 @@ public class IDORViewOtherProfile implements AssignmentEndpoint {
       produces = {"application/json"})
   @ResponseBody
   public AttackResult completed(@PathVariable("userId") String userId) {
+
+    if (hardened) {
+      String authenticatedId = (String) userSessionData.getValue("idor-authenticated-user-id");
+      if (!"tom".equals(userSessionData.getValue("idor-authenticated-as"))
+          || authenticatedId == null || !authenticatedId.equals(userId)) {
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+      }
+      Object saved = userSessionData.getValue("idor-updated-own-profile");
+      UserProfile profile = saved instanceof UserProfile p ? p : new UserProfile(authenticatedId);
+      return success(this).output(profile.profileToMap().toString()).build();
+    }
 
     Object obj = userSessionData.getValue("idor-authenticated-as");
     if (obj != null && obj.equals("tom")) {
