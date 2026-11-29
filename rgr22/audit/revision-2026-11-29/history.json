@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-29",
+  "kind": "reconstructed review history, not original chronology",
+  "upstream_source": "7e198f39189f33e1912f7cbb60e24e42635ca06a",
+  "baseline_commit": "a106fbd2d236928604912ab6cf2e423e449a201f",
+  "fix_commit": "121d7e74d22477b8e233261d24d1ec2717850971",
+  "remote_branch": "review-2026-11-29",
+  "repository": "https://github.com/Artychanal/rgr-22-serkeli",
+  "baseline_source_tree": "05fa5000fc5076dfafc6dcc99bdb53d846d7a8f4",
+  "reconstructed_baseline_tree": "05fa5000fc5076dfafc6dcc99bdb53d846d7a8f4"
+}

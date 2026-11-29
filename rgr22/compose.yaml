@@ -1,0 +1,15 @@
+name: webgoat-rgr22
+
+services:
+  webgoat:
+    build:
+      context: ..
+    network_mode: none
+    environment:
+      RGR22_HARDENED: "false"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      start_period: 30s

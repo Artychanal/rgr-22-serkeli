@@ -1,0 +1,9 @@
+{
+  "review_date": "2026-11-29",
+  "baseline": "7e198f39189f33e1912f7cbb60e24e42635ca06a",
+  "original_scan_preserved": true,
+  "rules_created_after_original_audit": true,
+  "scope": "same four controllers on both snapshots",
+  "git_history_available_commits": 6,
+  "git_is_shallow": true
+}

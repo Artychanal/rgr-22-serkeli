@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "semgrep": [
+    {
+      "stage": "before",
+      "findings": 8,
+      "rules": 6,
+      "files": 4,
+      "errors": 0
+    },
+    {
+      "stage": "after",
+      "findings": 9,
+      "rules": 6,
+      "files": 4,
+      "errors": 0
+    }
+  ],
+  "gitleaks": {
+    "reachable_local_commits": 6,
+    "commits_reported_scanned_by_tool": 3,
+    "findings": 30,
+    "verdicts": {
+      "TP_fixture": 28,
+      "FP": 2
+    },
+    "shallow_history": true,
+    "scope": "all locally reachable refs, no claim about complete upstream history"
+  },
+  "tests": {
+    "date": "2026-11-29",
+    "network": "none",
+    "published_ports": [],
+    "runtime": "Linux eclipse-temurin:25-jdk-noble; Java 25.0.5",
+    "classes": [
+      {
+        "name": "org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest",
+        "tests": "24",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "org.owasp.webgoat.lessons.rgr22.Rgr22HardenedMvcTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "org.owasp.webgoat.lessons.rgr22.Rgr22VulnerablePrivilegeTest",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "org.owasp.webgoat.lessons.missingac.MissingFunctionACUsersTest",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ],
+    "tests": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

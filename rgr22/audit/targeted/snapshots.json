@@ -1,0 +1,18 @@
+{
+  "baseline": "7e198f39189f33e1912f7cbb60e24e42635ca06a",
+  "after_code_commit": "08868c3d84f473264b263a136be36c6c1fb3b646",
+  "date": "2026-11-28",
+  "sha256": {
+    "before/idor/IDORViewOtherProfile.java": "305cb5c0fc8d63a0b8bb4f48f4ebc6982ee332bc11c7f1dcc0ad248a3f6ac3e6",
+    "before/idor/IDOREditOtherProfile.java": "f0093cfbfa91c8a6b1c3e708bf8a22bf1a523899fd561ed18dcdd7b98f5ddeb1",
+    "before/missingac/MissingFunctionACUsers.java": "2bac907b67bcb750446c8ac10b916ebd119da01c76b9bea10e2bf760a0b627b9",
+    "before/pathtraversal/ProfileUploadRetrieval.java": "71d8b73188716f253ffafff4de58ec4f9955b75048bf2bdb00ee07362b093ea2",
+    "after/idor/IDORViewOtherProfile.java": "e60b45bef89de8d0f491622ecb5b336da51416e98884c6717256b38b9a839d75",
+    "after/idor/IDOREditOtherProfile.java": "bca69a1035f057e9d90f5e9d7ec354a714ebef3a10c53483b71d9f60a93bd316",
+    "after/missingac/MissingFunctionACUsers.java": "b4a66a4c4751ec89a980ac0fd92c3422da068de4e4ae4b7ec2a86e67acf39e8b",
+    "after/pathtraversal/ProfileUploadRetrieval.java": "58e6ed1c48d2dd1ba8ebd5f7345abd8fec5b12e9e65ebd0098cb34db3c534a44"
+  },
+  "semgrep_image": "semgrep/semgrep@sha256:2e45517a85e13a9cca14a2a00df6bb48affd66b8ebfae1b0991cd57578362fb0",
+  "platform_smoke_image": "sha256:438624b1d3440ee174c9ac27d3358745671c75af821cef4bb0511bc932baa96c",
+  "platform_smoke_network_mode": "none"
+}
