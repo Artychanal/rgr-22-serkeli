@@ -1,0 +1,13 @@
+registration: expected=302 actual=302
+login: expected=302 actual=302
+lesson-login: expected=200 actual=200
+own-profile: expected=200 actual=200
+V-01: expected=403 actual=403
+V-02: expected=403 actual=403
+own-color-update: expected=200 actual=200
+own-profile-after-update: expected=200 actual=200
+V-03: expected=403 actual=403
+V-04: expected=403 actual=403
+V-05: expected=400 actual=400
+allowed-image: expected=200 actual=200
+All hardened HTTP checks passed

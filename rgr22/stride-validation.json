@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "reviewed_at": "2026-11-28",
+  "dfd_objects": 14,
+  "category_checks": 84,
+  "applicable": 47,
+  "not_applicable": 37,
+  "coverage": "Each E1/P1/P2/D1-D3/F1-F8 checked for all S/T/R/I/D/E categories",
+  "new_dynamic_tests": 0,
+  "artifact_sha256": {
+    "stride-matrix.csv": "b44e8ff005dd8f91b4a42dfd5351321be0a1d2b3a8f92ad5dec89f1ebc3b5951",
+    "stride-matrix.json": "966345706d73787358e1be31f85d66bf6329040cac5687a05d30c34ccaaaa50a",
+    "threat-model.md": "a2aca82a02b899c70c9192f7d0c3bbbe61a1978ca265037e8938023a121744d0"
+  },
+  "supplemental_http_state_tests": 2
+}

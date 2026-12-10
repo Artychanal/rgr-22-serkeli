@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-29",
+  "network": "none",
+  "published_ports": [],
+  "runtime": "Linux eclipse-temurin:25-jdk-noble; Java 25.0.5",
+  "classes": [
+    {
+      "name": "org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest",
+      "tests": "24",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.owasp.webgoat.lessons.rgr22.Rgr22HardenedMvcTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.owasp.webgoat.lessons.rgr22.Rgr22VulnerablePrivilegeTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.owasp.webgoat.lessons.missingac.MissingFunctionACUsersTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "tests": 33,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

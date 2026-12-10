@@ -1,0 +1,32 @@
+name: webgoat-rgr22-hardened
+
+services:
+  webgoat:
+    image: webgoat-rgr22-hardened:latest
+    pull_policy: never
+    environment:
+      RGR22_HARDENED: "true"
+    networks:
+      - lab
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      start_period: 30s
+  proxy:
+    image: nginx:alpine
+    depends_on:
+      webgoat:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18081:8080"
+    networks:
+      - lab
+      - frontend
+    volumes:
+      - ./browser-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+networks:
+  lab:
+    internal: true
+  frontend:

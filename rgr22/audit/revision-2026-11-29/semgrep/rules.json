@@ -1,0 +1,160 @@
+{
+  "rules": [
+    {
+      "id": "rgr22-route-id-profile-read",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Request-selected profile construction: verify owner authorization on every reachable path.",
+      "patterns": [
+        {
+          "pattern": "new UserProfile(userId)"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/IDORViewOtherProfile.java"
+        ]
+      },
+      "metadata": {
+        "category": "security",
+        "technology": [
+          "spring"
+        ],
+        "purpose": "Access-control source/sink review; no guard-presence suppression",
+        "created_at": "2026-11-29"
+      }
+    },
+    {
+      "id": "rgr22-foreign-profile-write",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Foreign profile is stored in lesson state; verify owner and field authorization.",
+      "patterns": [
+        {
+          "pattern": "$SESSION.setValue(\"idor-updated-other-profile\", $PROFILE)"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/IDOREditOtherProfile.java"
+        ]
+      },
+      "metadata": {
+        "category": "security",
+        "technology": [
+          "spring"
+        ],
+        "purpose": "Access-control source/sink review; no guard-presence suppression",
+        "created_at": "2026-11-29"
+      }
+    },
+    {
+      "id": "rgr22-privileged-list-read",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Privileged list read: verify trusted server authority before returning data.",
+      "patterns": [
+        {
+          "pattern": "$REPO.findAllUsers()"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/MissingFunctionACUsers.java"
+        ]
+      },
+      "metadata": {
+        "category": "security",
+        "technology": [
+          "spring"
+        ],
+        "purpose": "Access-control source/sink review; no guard-presence suppression",
+        "created_at": "2026-11-29"
+      }
+    },
+    {
+      "id": "rgr22-request-user-persist",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Request user is persisted, including its admin flag; verify caller authority.",
+      "patterns": [
+        {
+          "pattern": "$REPO.save($USER)"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/MissingFunctionACUsers.java"
+        ]
+      },
+      "metadata": {
+        "category": "security",
+        "technology": [
+          "spring"
+        ],
+        "purpose": "Access-control source/sink review; no guard-presence suppression",
+        "created_at": "2026-11-29"
+      }
+    },
+    {
+      "id": "rgr22-mutable-role-authority",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Lesson-table admin data must not authorize a protected operation.",
+      "patterns": [
+        {
+          "pattern": "$REPO.findByUsername($NAME)"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/MissingFunctionACUsers.java"
+        ]
+      },
+      "metadata": {
+        "category": "security",
+        "technology": [
+          "spring"
+        ],
+        "purpose": "Access-control source/sink review; no guard-presence suppression",
+        "created_at": "2026-11-29"
+      }
+    },
+    {
+      "id": "rgr22-raw-versus-decoded-path",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Raw-query inspection must not substitute for validating the decoded resource identifier.",
+      "patterns": [
+        {
+          "pattern": "$REQUEST.getQueryString()"
+        }
+      ],
+      "paths": {
+        "include": [
+          "**/ProfileUploadRetrieval.java"
+        ]
+      },
+      "metadata": {
+        "category": "security",
+        "technology": [
+          "spring"
+        ],
+        "purpose": "Access-control source/sink review; no guard-presence suppression",
+        "created_at": "2026-11-29"
+      }
+    }
+  ]
+}

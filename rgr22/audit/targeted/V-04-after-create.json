@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-28",
+  "url": "http://127.0.0.1:18080/WebGoat/access-control/users",
+  "method": "GET",
+  "status": 200,
+  "fixture": "rgr22-v04-demo",
+  "exists": true,
+  "note": "Read-back in the original educational mode; browser screenshot shows the actual server JSON response."
+}

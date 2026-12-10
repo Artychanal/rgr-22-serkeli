@@ -1,0 +1,427 @@
+diff --git a/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java b/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java
+index 8157493..722f747 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java
++++ b/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java
+@@ -11,6 +11,9 @@ import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
+ import org.owasp.webgoat.container.assignments.AssignmentHints;
+ import org.owasp.webgoat.container.assignments.AttackResult;
+ import org.owasp.webgoat.container.session.LessonSession;
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.PathVariable;
+ import org.springframework.web.bind.annotation.PutMapping;
+ import org.springframework.web.bind.annotation.RequestBody;
+@@ -31,6 +34,10 @@ import org.springframework.web.bind.annotation.RestController;
+ })
+ public class IDOREditOtherProfile implements AssignmentEndpoint {
+ 
++  @Value("${rgr22.hardened:false}")
++  private boolean hardened;
++
++
+   private final LessonSession userSessionData;
+ 
+   public IDOREditOtherProfile(LessonSession lessonSession) {
+@@ -42,6 +49,30 @@ public class IDOREditOtherProfile implements AssignmentEndpoint {
+   public AttackResult completed(
+       @PathVariable("userId") String userId, @RequestBody UserProfile userSubmittedProfile) {
+ 
++    if (hardened) {
++      String authenticatedId = (String) userSessionData.getValue("idor-authenticated-user-id");
++      if (!"tom".equals(userSessionData.getValue("idor-authenticated-as"))
++          || authenticatedId == null || !authenticatedId.equals(userId)) {
++        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
++      }
++      if (userSubmittedProfile.getUserId() != null
++          && !authenticatedId.equals(userSubmittedProfile.getUserId())) {
++        throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
++      }
++      Object saved = userSessionData.getValue("idor-updated-own-profile");
++      UserProfile profile = saved instanceof UserProfile p ? p : new UserProfile(authenticatedId);
++      if (userSubmittedProfile.isAdmin()
++          || userSubmittedProfile.getRole() != profile.getRole()) {
++        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
++      }
++      if (userSubmittedProfile.getColor() == null || userSubmittedProfile.getColor().isBlank()) {
++        throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
++      }
++      profile.setColor(userSubmittedProfile.getColor());
++      userSessionData.setValue("idor-updated-own-profile", profile);
++      return success(this).output(profile.profileToMap().toString()).build();
++    }
++
+     String authUserId = (String) userSessionData.getValue("idor-authenticated-user-id");
+     // this is where it starts ... accepting the user submitted ID and assuming it will be the same
+     // as the logged in userId and not checking for proper authorization
+diff --git a/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java b/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java
+index fd971bd..4fbe9fa 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java
++++ b/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java
+@@ -11,6 +11,9 @@ import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
+ import org.owasp.webgoat.container.assignments.AssignmentHints;
+ import org.owasp.webgoat.container.assignments.AttackResult;
+ import org.owasp.webgoat.container.session.LessonSession;
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.web.bind.annotation.GetMapping;
+ import org.springframework.web.bind.annotation.PathVariable;
+ import org.springframework.web.bind.annotation.ResponseBody;
+@@ -30,6 +33,10 @@ import org.springframework.web.bind.annotation.RestController;
+ })
+ public class IDORViewOtherProfile implements AssignmentEndpoint {
+ 
++  @Value("${rgr22.hardened:false}")
++  private boolean hardened;
++
++
+   private final LessonSession userSessionData;
+ 
+   public IDORViewOtherProfile(LessonSession userSessionData) {
+@@ -42,6 +49,17 @@ public class IDORViewOtherProfile implements AssignmentEndpoint {
+   @ResponseBody
+   public AttackResult completed(@PathVariable("userId") String userId) {
+ 
++    if (hardened) {
++      String authenticatedId = (String) userSessionData.getValue("idor-authenticated-user-id");
++      if (!"tom".equals(userSessionData.getValue("idor-authenticated-as"))
++          || authenticatedId == null || !authenticatedId.equals(userId)) {
++        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
++      }
++      Object saved = userSessionData.getValue("idor-updated-own-profile");
++      UserProfile profile = saved instanceof UserProfile p ? p : new UserProfile(authenticatedId);
++      return success(this).output(profile.profileToMap().toString()).build();
++    }
++
+     Object obj = userSessionData.getValue("idor-authenticated-as");
+     if (obj != null && obj.equals("tom")) {
+       // going to use session auth to view this one
+diff --git a/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java b/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java
+index 2a6aac1..9daa718 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java
++++ b/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java
+@@ -10,10 +10,12 @@ import static org.owasp.webgoat.lessons.missingac.MissingFunctionAC.PASSWORD_SAL
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.stream.Collectors;
+-import lombok.AllArgsConstructor;
++import lombok.RequiredArgsConstructor;
+ import lombok.extern.slf4j.Slf4j;
+ import org.owasp.webgoat.container.CurrentUsername;
++import org.springframework.beans.factory.annotation.Value;
+ import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.stereotype.Controller;
+ import org.springframework.web.bind.annotation.GetMapping;
+@@ -24,14 +26,19 @@ import org.springframework.web.servlet.ModelAndView;
+ 
+ /** Created by jason on 1/5/17. */
+ @Controller
+-@AllArgsConstructor
++@RequiredArgsConstructor
+ @Slf4j
+ public class MissingFunctionACUsers {
+ 
++  @Value("${rgr22.hardened:false}")
++  private boolean hardened;
++
++
+   private final MissingAccessControlUserRepository userRepository;
+ 
+   @GetMapping(path = {"access-control/users"})
+-  public ModelAndView listUsers() {
++  public ModelAndView listUsers(@CurrentUsername String username) {
++    requireAdmin(username);
+ 
+     ModelAndView model = new ModelAndView();
+     model.setViewName("list_users");
+@@ -51,7 +58,8 @@ public class MissingFunctionACUsers {
+       path = {"access-control/users"},
+       consumes = "application/json")
+   @ResponseBody
+-  public ResponseEntity<List<DisplayUser>> usersService() {
++  public ResponseEntity<List<DisplayUser>> usersService(@CurrentUsername String username) {
++    requireAdmin(username);
+     return ResponseEntity.ok(
+         userRepository.findAllUsers().stream()
+             .map(user -> new DisplayUser(user, PASSWORD_SALT_SIMPLE))
+@@ -78,7 +86,8 @@ public class MissingFunctionACUsers {
+       consumes = "application/json",
+       produces = "application/json")
+   @ResponseBody
+-  public User addUser(@RequestBody User newUser) {
++  public User addUser(@RequestBody User newUser, @CurrentUsername String username) {
++    requireAdmin(username);
+     try {
+       userRepository.save(newUser);
+       return newUser;
+@@ -92,4 +101,12 @@ public class MissingFunctionACUsers {
+     // TODO implement delete method with id param and authorization
+ 
+   }
++  private void requireAdmin(String username) {
++    if (hardened) {
++      User currentUser = username == null ? null : userRepository.findByUsername(username);
++      if (currentUser == null || !currentUser.isAdmin()) {
++        throw new ResponseStatusException(HttpStatus.FORBIDDEN);
++      }
++    }
++  }
+ }
+diff --git a/src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java b/src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java
+index 5ba4950..a42e80d 100644
+--- a/src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java
++++ b/src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java
+@@ -24,8 +24,9 @@ import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
+ import org.owasp.webgoat.container.assignments.AssignmentHints;
+ import org.owasp.webgoat.container.assignments.AttackResult;
+ import org.springframework.beans.factory.annotation.Value;
+-import org.springframework.core.io.ClassPathResource;
+ import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
++import org.springframework.core.io.ClassPathResource;
+ import org.springframework.http.MediaType;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.security.core.token.Sha512DigestUtils;
+@@ -48,6 +49,10 @@ import org.springframework.web.bind.annotation.RestController;
+ })
+ @Slf4j
+ public class ProfileUploadRetrieval implements AssignmentEndpoint {
++
++  @Value("${rgr22.hardened:false}")
++  private boolean hardened;
++
+   private final File catPicturesDirectory;
+ 
+   public ProfileUploadRetrieval(@Value("${webgoat.server.directory}") String webGoatHomeDirectory) {
+@@ -90,6 +95,28 @@ public class ProfileUploadRetrieval implements AssignmentEndpoint {
+   @GetMapping("/PathTraversal/random-picture")
+   @ResponseBody
+   public ResponseEntity<?> getProfilePicture(HttpServletRequest request) {
++    if (hardened) {
++      String id = request.getParameter("id");
++      if (id != null && !id.matches("[0-9]{1,9}")) {
++        return ResponseEntity.badRequest().build();
++      }
++      int pictureId = id == null ? RandomUtils.nextInt(1, 11) : Integer.parseInt(id);
++      if (pictureId < 1 || pictureId > 10) {
++        return ResponseEntity.notFound().build();
++      }
++      try {
++        var base = catPicturesDirectory.toPath().toRealPath();
++        var picture = base.resolve(pictureId + ".jpg").toRealPath();
++        if (!picture.startsWith(base) || !Files.isRegularFile(picture)) {
++          return ResponseEntity.badRequest().build();
++        }
++        return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG)
++            .body(Base64.getEncoder().encode(Files.readAllBytes(picture)));
++      } catch (IOException ex) {
++        return ResponseEntity.notFound().build();
++      }
++    }
++
+     var queryParams = request.getQueryString();
+     if (queryParams != null && (queryParams.contains("..") || queryParams.contains("/"))) {
+       return ResponseEntity.badRequest()
+diff --git a/src/test/java/org/owasp/webgoat/lessons/rgr22/Rgr22AccessControlTest.java b/src/test/java/org/owasp/webgoat/lessons/rgr22/Rgr22AccessControlTest.java
+new file mode 100644
+index 0000000..d268a85
+--- /dev/null
++++ b/src/test/java/org/owasp/webgoat/lessons/rgr22/Rgr22AccessControlTest.java
+@@ -0,0 +1,150 @@
++/*
++ * SPDX-FileCopyrightText: Copyright © 2026 WebGoat authors
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++package org.owasp.webgoat.lessons.rgr22;
++
++import static org.hamcrest.Matchers.containsString;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.Mockito.*;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
++
++import java.net.URI;
++import java.nio.file.Path;
++import java.util.Arrays;
++import java.util.List;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.io.TempDir;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.ValueSource;
++import org.owasp.webgoat.container.CurrentUsername;
++import org.owasp.webgoat.container.session.LessonSession;
++import org.owasp.webgoat.lessons.idor.*;
++import org.owasp.webgoat.lessons.missingac.*;
++import org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrieval;
++import org.springframework.core.MethodParameter;
++import org.springframework.http.MediaType;
++import org.springframework.test.util.ReflectionTestUtils;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.setup.MockMvcBuilders;
++import org.springframework.web.context.request.NativeWebRequest;
++import org.springframework.web.method.support.*;
++
++class Rgr22AccessControlTest {
++  private final LessonSession session = new LessonSession();
++  private final MissingAccessControlUserRepository repository = mock(MissingAccessControlUserRepository.class);
++  private MockMvc mvc;
++  @TempDir Path directory;
++
++  @BeforeEach void setup() {
++    session.setValue("idor-authenticated-as", "tom");
++    session.setValue("idor-authenticated-user-id", "2342384");
++    var view = new IDORViewOtherProfile(session);
++    var edit = new IDOREditOtherProfile(session);
++    var users = new MissingFunctionACUsers(repository);
++    var files = new ProfileUploadRetrieval(directory.toString());
++    files.initAssignment();
++    // Supports running this identical regression suite against the upstream baseline.
++    for (Object controller : List.of(view, edit, users, files)) {
++      if (Arrays.stream(controller.getClass().getDeclaredFields()).anyMatch(f -> f.getName().equals("hardened"))) {
++        ReflectionTestUtils.setField(controller, "hardened", true);
++      }
++    }
++    mvc = MockMvcBuilders.standaloneSetup(view, edit, users, files)
++        .setCustomArgumentResolvers(new HandlerMethodArgumentResolver() {
++          public boolean supportsParameter(MethodParameter p) { return p.hasParameterAnnotation(CurrentUsername.class); }
++          public Object resolveArgument(MethodParameter p, ModelAndViewContainer m, NativeWebRequest r,
++              org.springframework.web.bind.support.WebDataBinderFactory b) { return r.getHeader("X-Test-Username"); }
++        }).build();
++    when(repository.findByUsername("student")).thenReturn(new User("student", "synthetic", false));
++    when(repository.findByUsername("admin")).thenReturn(new User("admin", "synthetic", true));
++  }
++
++  @Test void v01RejectOtherProfile() throws Exception {
++    mvc.perform(get("/IDOR/profile/2342388")).andExpect(status().isForbidden());
++  }
++  @Test void v01RejectMissingLogin() throws Exception {
++    session.setValue("idor-authenticated-as", null);
++    session.setValue("idor-authenticated-user-id", null);
++    mvc.perform(get("/IDOR/profile/2342384")).andExpect(status().isForbidden());
++  }
++  @Test void v01AllowOwnProfile() throws Exception {
++    mvc.perform(get("/IDOR/profile/2342384")).andExpect(status().isOk())
++        .andExpect(jsonPath("$.output", containsString("Tom Cat")));
++  }
++  @ParameterizedTest @ValueSource(strings = {
++      "{\"userId\":\"2342388\",\"color\":\"red\",\"role\":1}", "{\"color\":\"red\",\"role\":1}"})
++  void v02RejectOtherWithoutWriting(String body) throws Exception {
++    mvc.perform(put("/IDOR/profile/2342388").contentType(MediaType.APPLICATION_JSON).content(body))
++        .andExpect(status().isForbidden());
++    assertNull(session.getValue("idor-updated-other-profile"));
++    assertNull(session.getValue("idor-updated-own-profile"));
++  }
++  @Test void v02RejectMismatchedId() throws Exception {
++    mvc.perform(put("/IDOR/profile/2342384").contentType(MediaType.APPLICATION_JSON)
++        .content("{\"userId\":\"2342388\",\"color\":\"green\",\"role\":3}"))
++        .andExpect(status().isBadRequest());
++    assertNull(session.getValue("idor-updated-own-profile"));
++  }
++  @Test void v02RejectRoleChange() throws Exception {
++    mvc.perform(put("/IDOR/profile/2342384").contentType(MediaType.APPLICATION_JSON)
++        .content("{\"userId\":\"2342384\",\"color\":\"green\",\"role\":1}"))
++        .andExpect(status().isForbidden());
++    assertNull(session.getValue("idor-updated-own-profile"));
++  }
++  @Test void v02AllowOwnColorAndReadBack() throws Exception {
++    mvc.perform(put("/IDOR/profile/2342384").contentType(MediaType.APPLICATION_JSON)
++        .content("{\"userId\":\"2342384\",\"color\":\"green\",\"role\":3}"))
++        .andExpect(status().isOk());
++    mvc.perform(get("/IDOR/profile/2342384")).andExpect(status().isOk())
++        .andExpect(jsonPath("$.output", containsString("color=green")))
++        .andExpect(jsonPath("$.output", containsString("role=3")));
++  }
++  @Test void v03RejectOrdinaryJsonRead() throws Exception {
++    mvc.perform(get("/access-control/users").contentType(MediaType.APPLICATION_JSON)
++        .header("X-Test-Username", "student")).andExpect(status().isForbidden());
++    verify(repository, never()).findAllUsers();
++  }
++  @Test void v03RejectOrdinaryHtmlRead() throws Exception {
++    mvc.perform(get("/access-control/users").header("X-Test-Username", "student"))
++        .andExpect(status().isForbidden());
++    verify(repository, never()).findAllUsers();
++  }
++  @Test void v03AllowAdminRead() throws Exception {
++    when(repository.findAllUsers()).thenReturn(List.of(new User("fixture", "synthetic", false)));
++    mvc.perform(get("/access-control/users").contentType(MediaType.APPLICATION_JSON)
++        .header("X-Test-Username", "admin")).andExpect(status().isOk())
++        .andExpect(jsonPath("$[0].username").value("fixture"));
++  }
++  @ParameterizedTest @ValueSource(strings = {"/access-control/users", "/access-control/users-admin-fix"})
++  void v04RejectOrdinaryWriteBothRoutes(String route) throws Exception {
++    mvc.perform(post(route).contentType(MediaType.APPLICATION_JSON).header("X-Test-Username", "student")
++        .content("{\"username\":\"fixture\",\"password\":\"synthetic\",\"admin\":false}"))
++        .andExpect(status().isForbidden());
++    verify(repository, never()).save(any());
++  }
++  @Test void v04AllowAdminWrite() throws Exception {
++    mvc.perform(post("/access-control/users").contentType(MediaType.APPLICATION_JSON).header("X-Test-Username", "admin")
++        .content("{\"username\":\"fixture\",\"password\":\"synthetic\",\"admin\":false}"))
++        .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("fixture"));
++    verify(repository).save(any());
++  }
++  @ParameterizedTest @ValueSource(strings = {"../../path-traversal-secret",
++      "%2E%2E%2F%2E%2E%2Fpath-traversal-secret", "%252E%252E%252Fpath-traversal-secret", "%2E%2E%2F%2E%2E%2F"})
++  void v05RejectOutsideAllowlist(String id) throws Exception {
++    mvc.perform(get(new URI("/PathTraversal/random-picture?id=" + id)))
++        .andExpect(status().isBadRequest())
++        .andExpect(content().string(org.hamcrest.Matchers.not(containsString("You found it"))));
++  }
++  @Test void v05AllowImage() throws Exception {
++    mvc.perform(get("/PathTraversal/random-picture?id=1")).andExpect(status().isOk())
++        .andExpect(content().contentTypeCompatibleWith(MediaType.IMAGE_JPEG));
++  }
++  @Test void v05RejectUnknownIdWithoutListing() throws Exception {
++    mvc.perform(get("/PathTraversal/random-picture?id=999")).andExpect(status().isNotFound())
++        .andExpect(content().string(""));
++  }
++}
+diff --git a/src/test/java/org/owasp/webgoat/lessons/rgr22/Rgr22HardenedMvcTest.java b/src/test/java/org/owasp/webgoat/lessons/rgr22/Rgr22HardenedMvcTest.java
+new file mode 100644
+index 0000000..d517797
+--- /dev/null
++++ b/src/test/java/org/owasp/webgoat/lessons/rgr22/Rgr22HardenedMvcTest.java
+@@ -0,0 +1,38 @@
++/*
++ * SPDX-FileCopyrightText: Copyright © 2026 WebGoat authors
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++package org.owasp.webgoat.lessons.rgr22;
++
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
++
++import java.net.URI;
++import org.junit.jupiter.api.Test;
++import org.owasp.webgoat.container.plugins.LessonTest;
++import org.springframework.http.MediaType;
++import org.springframework.test.context.TestPropertySource;
++
++/** Verifies property injection, actual argument resolvers and the lesson database together. */
++@TestPropertySource(properties = "rgr22.hardened=true")
++class Rgr22HardenedMvcTest extends LessonTest {
++  @Test void fiveFindingsAreDeniedInSpringContext() throws Exception {
++    mockMvc = org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup(wac)
++        .defaultRequest(get("/").session(new org.springframework.mock.web.MockHttpSession())).build();
++    mockMvc.perform(post("/IDOR/login").param("username", "tom").param("password", "cat"))
++        .andExpect(status().isOk());
++    mockMvc.perform(get("/IDOR/profile/2342384")).andExpect(status().isOk());
++    mockMvc.perform(get("/IDOR/profile/2342388")).andExpect(status().isForbidden());
++    mockMvc.perform(put("/IDOR/profile/2342388").contentType(MediaType.APPLICATION_JSON)
++        .content("{\"userId\":\"2342388\",\"color\":\"red\",\"role\":1}"))
++        .andExpect(status().isForbidden());
++    mockMvc.perform(get("/access-control/users").contentType(MediaType.APPLICATION_JSON))
++        .andExpect(status().isForbidden());
++    mockMvc.perform(post("/access-control/users").contentType(MediaType.APPLICATION_JSON)
++        .content("{\"username\":\"rgr22-denied\",\"password\":\"synthetic\",\"admin\":false}"))
++        .andExpect(status().isForbidden());
++    mockMvc.perform(get(new URI("/PathTraversal/random-picture?id=%2E%2E%2F%2E%2E%2Fpath-traversal-secret")))
++        .andExpect(status().isBadRequest());
++    mockMvc.perform(get("/PathTraversal/random-picture?id=1")).andExpect(status().isOk());
++  }
++}

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.10 s -- in org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest

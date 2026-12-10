@@ -1,0 +1,130 @@
+-------------------------------------------------------------------------------
+Test set: org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest
+-------------------------------------------------------------------------------
+Tests run: 20, Failures: 15, Errors: 0, Skipped: 0, Time elapsed: 2.608 s <<< FAILURE! -- in org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v04RejectOrdinaryWriteBothRoutes(String)[1] -- Time elapsed: 1.216 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v04RejectOrdinaryWriteBothRoutes(Rgr22AccessControlTest.java:126)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v04RejectOrdinaryWriteBothRoutes(String)[2] -- Time elapsed: 0.031 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v04RejectOrdinaryWriteBothRoutes(Rgr22AccessControlTest.java:126)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v05RejectOutsideAllowlist(String)[2] -- Time elapsed: 0.052 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v05RejectOutsideAllowlist(Rgr22AccessControlTest.java:139)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v05RejectOutsideAllowlist(String)[4] -- Time elapsed: 0.028 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v05RejectOutsideAllowlist(Rgr22AccessControlTest.java:139)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectMismatchedId -- Time elapsed: 0.052 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectMismatchedId(Rgr22AccessControlTest.java:89)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v01RejectOtherProfile -- Time elapsed: 0.029 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v01RejectOtherProfile(Rgr22AccessControlTest.java:67)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v03RejectOrdinaryHtmlRead -- Time elapsed: 0.022 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v03RejectOrdinaryHtmlRead(Rgr22AccessControlTest.java:113)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectRoleChange -- Time elapsed: 0.024 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectRoleChange(Rgr22AccessControlTest.java:95)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02AllowOwnColorAndReadBack -- Time elapsed: 0.054 s <<< FAILURE!
+java.lang.AssertionError: 
+JSON path "$.output"
+Expected: a string containing "color=green"
+     but: was null
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:107)
+	at org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$0(JsonPathResultMatchers.java:87)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02AllowOwnColorAndReadBack(Rgr22AccessControlTest.java:103)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectOtherWithoutWriting(String)[1] -- Time elapsed: 0.021 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectOtherWithoutWriting(Rgr22AccessControlTest.java:82)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectOtherWithoutWriting(String)[2] -- Time elapsed: 0.022 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v02RejectOtherWithoutWriting(Rgr22AccessControlTest.java:82)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v01RejectMissingLogin -- Time elapsed: 0.021 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v01RejectMissingLogin(Rgr22AccessControlTest.java:72)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v01AllowOwnProfile -- Time elapsed: 0.021 s <<< FAILURE!
+java.lang.AssertionError: 
+JSON path "$.output"
+Expected: a string containing "Tom Cat"
+     but: was null
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:107)
+	at org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$0(JsonPathResultMatchers.java:87)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v01AllowOwnProfile(Rgr22AccessControlTest.java:76)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v05RejectUnknownIdWithoutListing -- Time elapsed: 0.019 s <<< FAILURE!
+java.lang.AssertionError: Response content expected:<> but was:<C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\1.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\10.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\2.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\3.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\4.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\5.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\6.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\7.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\8.jpg,C:\Users\serke\AppData\Local\Temp\junit-14779602552040324641\PathTraversal\cats\9.jpg>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$1(ContentResultMatchers.java:148)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v05RejectUnknownIdWithoutListing(Rgr22AccessControlTest.java:148)
+
+org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v03RejectOrdinaryJsonRead -- Time elapsed: 0.019 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest.v03RejectOrdinaryJsonRead(Rgr22AccessControlTest.java:108)
+
