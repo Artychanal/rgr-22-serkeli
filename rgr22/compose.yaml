@@ -5,6 +5,8 @@ services:
     build:
       context: ..
     network_mode: none
+    environment:
+      RGR22_HARDENED: "false"
     cap_drop:
       - ALL
     security_opt:

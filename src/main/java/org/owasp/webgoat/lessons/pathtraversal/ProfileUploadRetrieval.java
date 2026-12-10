@@ -50,7 +50,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class ProfileUploadRetrieval implements AssignmentEndpoint {
 
-  @Value("${rgr22.hardened:false}")
+  @Value("${rgr22.hardened:true}")
   private boolean hardened;
 
   private final File catPicturesDirectory;

@@ -4,6 +4,8 @@ services:
   webgoat:
     image: webgoat-rgr22-webgoat:latest
     pull_policy: never
+    environment:
+      RGR22_HARDENED: "false"
     networks:
       - lab
     cap_drop:

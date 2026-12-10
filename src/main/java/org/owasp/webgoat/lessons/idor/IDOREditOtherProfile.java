@@ -34,7 +34,7 @@ import org.springframework.web.bind.annotation.RestController;
 })
 public class IDOREditOtherProfile implements AssignmentEndpoint {
 
-  @Value("${rgr22.hardened:false}")
+  @Value("${rgr22.hardened:true}")
   private boolean hardened;
 
 

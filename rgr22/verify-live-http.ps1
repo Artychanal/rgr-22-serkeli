@@ -1,7 +1,7 @@
 param(
     [string]$MavenCache,
     [switch]$SkipCompile,
-    [string]$Tests = 'Rgr22AccessControlTest,Rgr22HardenedMvcTest,Rgr22LiveHttpStateTest,MissingFunctionACUsersTest,ProfileUploadRetrievalTest'
+    [string]$Tests = 'Rgr22AccessControlTest,Rgr22HardenedMvcTest,Rgr22LiveHttpStateTest,Rgr22VulnerablePrivilegeTest,MissingFunctionACUsersTest,ProfileUploadRetrievalTest'
 )
 $ErrorActionPreference = 'Stop'
 $taskRepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path

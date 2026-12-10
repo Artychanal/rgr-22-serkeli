@@ -57,7 +57,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
       "classpath:/application-webgoat-test.properties"
     },
     properties = {
-      "rgr22.hardened=true",
       "server.address=127.0.0.1",
       "spring.datasource.url=jdbc:hsqldb:mem:rgr22LiveHttp"
     })
@@ -151,7 +150,7 @@ class Rgr22LiveHttpStateTest {
           actor.send(
               "POST",
               route,
-              "{\"username\":\"rgr22-denied-http\",\"password\":\"synthetic\",\"admin\":false}",
+              "{\"username\":\"rgr22-denied-http\",\"password\":\"synthetic\",\"admin\":true}",
               true);
       assertEquals(403, rejected.statusCode());
       assertEquals(
@@ -174,14 +173,26 @@ class Rgr22LiveHttpStateTest {
               + "; HTTP=403; actor_schema=true; forbidden_rows=0; full_table_unchanged=true");
     }
 
-    // Promote only the fixture row in the SAME schema; no different administrator/account is used.
+    // Mutating lesson data must not grant authority to the HTTP session.
     jdbc.update("UPDATE " + table + " SET admin=true WHERE username=?", actor.username);
+    for (String route : List.of("/access-control/users", "/access-control/users-admin-fix")) {
+      assertEquals(403, actor.send("GET", route, null, true).statusCode());
+      assertEquals(403, actor.send("POST", route,
+          "{\"username\":\"rgr22-forged-admin\",\"password\":\"synthetic\",\"admin\":true}", true).statusCode());
+    }
+    assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM " + table + " WHERE username=?", Integer.class, "rgr22-forged-admin"));
+    System.out.println("LIVE-STATE AUTHORITY: lesson_admin=true; server_role=WEBGOAT_USER; both_routes=403; inserted_rows=0");
+    // Test-only trusted setup updates the existing server SecurityContext, never a lesson table.
+    SecurityContext context = (SecurityContext) actor.session().getAttribute("SPRING_SECURITY_CONTEXT");
+    context.setAuthentication(new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(
+        context.getAuthentication().getPrincipal(), "unused", List.of(
+            new org.springframework.security.core.authority.SimpleGrantedAuthority("WEBGOAT_ADMIN"))));
     assertEquals(200, actor.send("GET", "/access-control/users", null, true).statusCode());
     HttpResponse<String> allowed =
         actor.send(
             "POST",
             "/access-control/users",
-            "{\"username\":\"rgr22-allowed-http\",\"password\":\"synthetic\",\"admin\":false}",
+            "{\"username\":\"rgr22-allowed-http\",\"password\":\"synthetic\",\"admin\":true}",
             true);
     assertEquals(200, allowed.statusCode());
     assertEquals(

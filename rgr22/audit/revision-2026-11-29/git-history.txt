@@ -1,0 +1,6 @@
+9a6cfca66009bb4b5155e8f8ac7228e7753b650b Detail residual-risk priorities and acceptance criteria in chapter 5
+8038da658a437b538aef33471f6b8f300655d03b Expand remediation chapter with source excerpts and recorded test evidence
+02f91b4f1f1e92a88ef1888a37f2d288e60a0ff9 Finalize RGR22 title page and PDF report
+e83466700d29dbe52bd31ea38734d25bd9def72a Record RGR22 evidence, before-after checks and formatted report
+08868c3d84f473264b263a136be36c6c1fb3b646 Add opt-in RGR22 access-control hardening and regression checks
+7e198f39189f33e1912f7cbb60e24e42635ca06a chore(release): prepare 2026.5

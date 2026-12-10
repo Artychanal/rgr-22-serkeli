@@ -1,0 +1,608 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/m2/wrapper/dists/apache-maven-3.9.9-bin/4nf9hui3q3djbarqar9g711ggc/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/m2/wrapper/dists/apache-maven-3.9.9-bin/4nf9hui3q3djbarqar9g711ggc/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< org.owasp.webgoat:webgoat >----------------------
+[INFO] Building WebGoat 2026.5
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-cli) @ webgoat ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.owasp.webgoat.lessons.missingac.MissingFunctionACUsersTest
+[main] INFO  o.o.w.l.m.MissingFunctionACUsersTest - Starting MissingFunctionACUsersTest using Java 25.0.5 with PID 60 (started by root in /workspace) 
+[main] INFO  o.o.w.l.m.MissingFunctionACUsersTest - No active profile set, falling back to 1 default profile: "default" 
+[main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode. 
+[main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 1657 ms. Found 3 JPA repository interfaces. 
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[main] INFO  o.s.b.t.TomcatWebServer - Tomcat initialized with port 0 (http) 
+2026-11-29T09:53:56.043Z  INFO 60 --- [WebGoat] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+[main] INFO  o.a.c.c.StandardService - Starting service [Tomcat] 
+2026-11-29T09:53:56.046Z  INFO 60 --- [WebGoat] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+[main] INFO  o.a.c.c.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.24] 
+[main] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 79233 ms 
+2026-11-29T09:53:58.696Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+[main] INFO  o.h.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default] 
+2026-11-29T09:53:59.597Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+[main] INFO  o.h.orm.core - HHH000001: Hibernate ORM core version 7.4.5.Final 
+[main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer 
+2026-11-29T09:54:06.337Z  WARN 60 --- [WebGoat] [           main] org.hibernate.orm.deprecation            : HHH90000025: HSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+[main] WARN  o.h.o.deprecation - HHH90000025: HSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default) 
+2026-11-29T09:54:06.635Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:test]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[main] INFO  o.h.o.c.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:test]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown 
+2026-11-29T09:54:20.258Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[main] INFO  o.h.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration) 
+[main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default' 
+[main] INFO  o.o.w.l.l.LogBleedingTask - Password for Admin: ZjI2NDA2MWYtMGU1Yy00NmE2LWJlOTktNWI4OWFhM2RlZTY1 
+[main] INFO  o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used. 
+2026-11-29T09:54:28.452Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:54:28.917Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.database.base.Schema   : Creating schema "container" ...
+[main] INFO  o.f.c.i.d.b.Schema - Creating schema "container" ... 
+2026-11-29T09:54:29.019Z  INFO 60 --- [WebGoat] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "container"."flyway_schema_history" ...
+[main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "container"."flyway_schema_history" ... 
+2026-11-29T09:54:29.215Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "container": null
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "container": null 
+2026-11-29T09:54:29.306Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "container" to version "1 - init"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "container" to version "1 - init" 
+2026-11-29T09:54:29.382Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "container" to version "2 - email read flag"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "container" to version "2 - email read flag" 
+2026-11-29T09:54:29.412Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "container" to version "3 - allow shared assignments"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "container" to version "3 - allow shared assignments" 
+2026-11-29T09:54:29.440Z  WARN 60 --- [WebGoat] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: no data (SQL State: 02000 - Error Code: -1100)
+[main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - DB: no data (SQL State: 02000 - Error Code: -1100) 
+2026-11-29T09:54:29.459Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "container", now at version v3 (execution time 00:00.070s)
+[main] INFO  o.f.c.i.c.DbMigrate - Successfully applied 3 migrations to schema "container", now at version v3 (execution time 00:00.070s) 
+[main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR 
+[main] WARN  o.s.b.t.a.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false) 
+[main] INFO  o.s.b.a.e.w.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator' 
+[main] INFO  o.s.b.t.TomcatWebServer - Tomcat started on port 37837 (http) with context path '/WebGoat' 
+[main] INFO  o.o.w.l.m.MissingFunctionACUsersTest - Started MissingFunctionACUsersTest in 153.34 seconds (process running for 166.251) 
+[main] INFO  o.o.w.c.u.DefaultUserInitializer - Created default admin account 'webgoat-admin' with role WEBGOAT_ADMIN. 
+2026-11-29T09:55:08.857Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:55:15.788Z  INFO 60 --- [WebGoat] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "webgoat-user"."flyway_schema_history" does not exist yet
+[main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "webgoat-user"."flyway_schema_history" does not exist yet 
+2026-11-29T09:55:15.790Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.565s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 12 migrations (execution time 00:00.565s) 
+2026-11-29T09:55:15.792Z  INFO 60 --- [WebGoat] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "webgoat-user"."flyway_schema_history" ...
+[main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "webgoat-user"."flyway_schema_history" ... 
+2026-11-29T09:55:15.798Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "webgoat-user": << Empty Schema >>
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "webgoat-user": << Empty Schema >> 
+2026-11-29T09:55:15.832Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2018.09.26.1 - users"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2018.09.26.1 - users" 
+2026-11-29T09:55:15.875Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.25.1 - jwt"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.25.1 - jwt" 
+2026-11-29T09:55:15.908Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.1 - servers"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.1 - servers" 
+2026-11-29T09:55:15.960Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.2 - users"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.2 - users" 
+2026-11-29T09:55:16.038Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.3 - salaries"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.3 - salaries" 
+2026-11-29T09:55:16.073Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.4 - tan"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.4 - tan" 
+2026-11-29T09:55:16.108Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.5 - challenge assignment"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.5 - challenge assignment" 
+2026-11-29T09:55:16.153Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.6 - user system data"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.6 - user system data" 
+2026-11-29T09:55:16.236Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.7 - employees"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.7 - employees" 
+2026-11-29T09:55:16.291Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.11.10.1 - introduction"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.11.10.1 - introduction" 
+2026-11-29T09:55:16.324Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2021.03.13.8 - grant"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2021.03.13.8 - grant" 
+2026-11-29T09:55:16.357Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2021.11.03.1 - ac"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2021.11.03.1 - ac" 
+2026-11-29T09:55:16.361Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "webgoat-user", now at version v2021.11.03.1 (execution time 00:00.024s)
+[main] INFO  o.f.c.i.c.DbMigrate - Successfully applied 12 migrations to schema "webgoat-user", now at version v2021.11.03.1 (execution time 00:00.024s) 
+[main] INFO  o.o.w.c.u.DefaultUserInitializer - Created default regular user account 'webgoat-user' and provisioned lessons. 
+2026-11-29T09:55:16.708Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:55:24.544Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.database.base.Schema   : Creating schema "test" ...
+[main] INFO  o.f.c.i.d.b.Schema - Creating schema "test" ... 
+2026-11-29T09:55:24.545Z  INFO 60 --- [WebGoat] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "test"."flyway_schema_history" ...
+[main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "test"."flyway_schema_history" ... 
+2026-11-29T09:55:24.551Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "test": null
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "test": null 
+2026-11-29T09:55:24.567Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2018.09.26.1 - users"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2018.09.26.1 - users" 
+2026-11-29T09:55:24.589Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.25.1 - jwt"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.25.1 - jwt" 
+2026-11-29T09:55:24.609Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.26.1 - servers"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.26.1 - servers" 
+2026-11-29T09:55:24.666Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.26.2 - users"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.26.2 - users" 
+2026-11-29T09:55:24.721Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.26.3 - salaries"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.26.3 - salaries" 
+2026-11-29T09:55:24.741Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.26.4 - tan"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.26.4 - tan" 
+2026-11-29T09:55:24.767Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.26.5 - challenge assignment"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.26.5 - challenge assignment" 
+2026-11-29T09:55:24.788Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.26.6 - user system data"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.26.6 - user system data" 
+2026-11-29T09:55:24.826Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.09.26.7 - employees"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.09.26.7 - employees" 
+2026-11-29T09:55:24.867Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2019.11.10.1 - introduction"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2019.11.10.1 - introduction" 
+2026-11-29T09:55:24.902Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2021.03.13.8 - grant"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2021.03.13.8 - grant" 
+2026-11-29T09:55:24.935Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "test" to version "2021.11.03.1 - ac"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "test" to version "2021.11.03.1 - ac" 
+2026-11-29T09:55:24.938Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "test", now at version v2021.11.03.1 (execution time 00:00.014s)
+[main] INFO  o.f.c.i.c.DbMigrate - Successfully applied 12 migrations to schema "test", now at version v2021.11.03.1 (execution time 00:00.014s) 
+2026-11-29T09:55:25.146Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+2026-11-29T09:55:25.155Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+2026-11-29T09:55:26.462Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:55:33.301Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.328s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 13 migrations (execution time 00:00.328s) 
+2026-11-29T09:55:33.303Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "test": 2021.11.03.1
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "test": 2021.11.03.1 
+2026-11-29T09:55:33.305Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Schema "test" is up to date. No migration necessary.
+[main] INFO  o.f.c.i.c.DbMigrate - Schema "test" is up to date. No migration necessary. 
+2026-11-29T09:55:33.306Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+2026-11-29T09:55:33.309Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 187.5 s -- in org.owasp.webgoat.lessons.missingac.MissingFunctionACUsersTest
+[INFO] Running org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest
+2026-11-29T09:55:33.484Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:55:41.551Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.180s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 13 migrations (execution time 00:00.180s) 
+2026-11-29T09:55:41.553Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "test": 2021.11.03.1
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "test": 2021.11.03.1 
+2026-11-29T09:55:41.554Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Schema "test" is up to date. No migration necessary.
+[main] INFO  o.f.c.i.c.DbMigrate - Schema "test" is up to date. No migration necessary. 
+2026-11-29T09:55:41.555Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+2026-11-29T09:55:41.557Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms 
+2026-11-29T09:55:47.317Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:55:54.398Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.264s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 13 migrations (execution time 00:00.264s) 
+2026-11-29T09:55:54.401Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "test": 2021.11.03.1
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "test": 2021.11.03.1 
+2026-11-29T09:55:54.402Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Schema "test" is up to date. No migration necessary.
+[main] INFO  o.f.c.i.c.DbMigrate - Schema "test" is up to date. No migration necessary. 
+2026-11-29T09:55:54.403Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+2026-11-29T09:55:54.405Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+2026-11-29T09:55:54.445Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:56:02.433Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.268s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 13 migrations (execution time 00:00.268s) 
+2026-11-29T09:56:02.435Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "test": 2021.11.03.1
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "test": 2021.11.03.1 
+2026-11-29T09:56:02.436Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Schema "test" is up to date. No migration necessary.
+[main] INFO  o.f.c.i.c.DbMigrate - Schema "test" is up to date. No migration necessary. 
+2026-11-29T09:56:02.437Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+2026-11-29T09:56:02.441Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.10 s -- in org.owasp.webgoat.lessons.pathtraversal.ProfileUploadRetrievalTest
+[INFO] Running org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[main] INFO  o.s.m.w.MockServletContext - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.324 s -- in org.owasp.webgoat.lessons.rgr22.Rgr22AccessControlTest
+[INFO] Running org.owasp.webgoat.lessons.rgr22.Rgr22HardenedMvcTest
+[main] INFO  o.o.w.l.r.Rgr22HardenedMvcTest - Starting Rgr22HardenedMvcTest using Java 25.0.5 with PID 60 (started by root in /workspace) 
+[main] INFO  o.o.w.l.r.Rgr22HardenedMvcTest - No active profile set, falling back to 1 default profile: "default" 
+[main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode. 
+[main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 419 ms. Found 3 JPA repository interfaces. 
+[main] INFO  o.s.b.t.TomcatWebServer - Tomcat initialized with port 0 (http) 
+2026-11-29T09:56:36.972Z  INFO 60 --- [WebGoat] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+[main] INFO  o.a.c.c.StandardService - Starting service [Tomcat] 
+2026-11-29T09:56:36.972Z  INFO 60 --- [WebGoat] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+[main] INFO  o.a.c.c.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.24] 
+[main] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 27701 ms 
+2026-11-29T09:56:37.665Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+[main] INFO  o.h.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default] 
+[main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer 
+2026-11-29T09:56:37.896Z  WARN 60 --- [WebGoat] [           main] org.hibernate.orm.deprecation            : HHH90000025: HSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+[main] WARN  o.h.o.deprecation - HHH90000025: HSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default) 
+2026-11-29T09:56:37.896Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:test]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[main] INFO  o.h.o.c.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:test]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown 
+2026-11-29T09:56:39.760Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[main] INFO  o.h.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration) 
+[main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default' 
+[main] INFO  o.o.w.l.l.LogBleedingTask - Password for Admin: ZGFiNDJiM2ItZDUyMS00MmVlLWJlZTUtMjQxNWM2MTcwOTZj 
+2026-11-29T09:56:40.320Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:56:40.407Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.036s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 4 migrations (execution time 00:00.036s) 
+2026-11-29T09:56:40.409Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "container": 3
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "container": 3 
+2026-11-29T09:56:40.409Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Schema "container" is up to date. No migration necessary.
+[main] INFO  o.f.c.i.c.DbMigrate - Schema "container" is up to date. No migration necessary. 
+[main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR 
+[main] WARN  o.s.b.t.a.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false) 
+[main] INFO  o.s.b.a.e.w.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator' 
+[main] INFO  o.s.b.t.TomcatWebServer - Tomcat started on port 33117 (http) with context path '/WebGoat' 
+[main] INFO  o.o.w.l.r.Rgr22HardenedMvcTest - Started Rgr22HardenedMvcTest in 32.056 seconds (process running for 262.758) 
+[main] INFO  o.o.w.c.u.DefaultUserInitializer - Ensured 'webgoat-admin' account is WEBGOAT_ADMIN with the default demo password. 
+[main] INFO  o.o.w.c.u.DefaultUserInitializer - Default regular user account 'webgoat-user' already exists. Skipping initialization. 
+2026-11-29T09:56:40.999Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:56:49.162Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.350s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 13 migrations (execution time 00:00.350s) 
+2026-11-29T09:56:49.164Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "test": 2021.11.03.1
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "test": 2021.11.03.1 
+2026-11-29T09:56:49.164Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Schema "test" is up to date. No migration necessary.
+[main] INFO  o.f.c.i.c.DbMigrate - Schema "test" is up to date. No migration necessary. 
+2026-11-29T09:56:49.165Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+2026-11-29T09:56:49.174Z  INFO 60 --- [WebGoat] [           main] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring TestDispatcherServlet ''
+[main] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring TestDispatcherServlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.87 s -- in org.owasp.webgoat.lessons.rgr22.Rgr22HardenedMvcTest
+[INFO] Running org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest
+[main] INFO  o.o.w.l.r.Rgr22LiveHttpStateTest - Starting Rgr22LiveHttpStateTest using Java 25.0.5 with PID 60 (started by root in /workspace) 
+[main] INFO  o.o.w.l.r.Rgr22LiveHttpStateTest - No active profile set, falling back to 1 default profile: "default" 
+[main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode. 
+[main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 882 ms. Found 3 JPA repository interfaces. 
+[main] INFO  o.s.b.t.TomcatWebServer - Tomcat initialized with port 0 (http) 
+2026-11-29T09:57:10.888Z  INFO 60 --- [WebGoat] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+[main] INFO  o.a.c.c.StandardService - Starting service [Tomcat] 
+2026-11-29T09:57:10.888Z  INFO 60 --- [WebGoat] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+[main] INFO  o.a.c.c.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.24] 
+[main] INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 16615 ms 
+2026-11-29T09:57:11.537Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+[main] INFO  o.h.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default] 
+[main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer 
+2026-11-29T09:57:11.754Z  WARN 60 --- [WebGoat] [           main] org.hibernate.orm.deprecation            : HHH90000025: HSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+[main] WARN  o.h.o.deprecation - HHH90000025: HSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default) 
+2026-11-29T09:57:11.754Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:rgr22LiveHttp]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[main] INFO  o.h.o.c.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:hsqldb:mem:rgr22LiveHttp]
+	Database driver: HSQL Database Engine Driver
+	Database dialect: HSQLDialect
+	Database version: 2.7.3
+	Default catalog/schema: PUBLIC/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown 
+2026-11-29T09:57:13.574Z  INFO 60 --- [WebGoat] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[main] INFO  o.h.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration) 
+[main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default' 
+[main] INFO  o.o.w.l.l.LogBleedingTask - Password for Admin: YjUxZTFhOTEtNThiYi00ZDJiLTk2MWUtNjU1MWI1ZGEzNDNh 
+2026-11-29T09:57:13.978Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7) 
+2026-11-29T09:57:14.107Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.database.base.Schema   : Creating schema "container" ...
+[main] INFO  o.f.c.i.d.b.Schema - Creating schema "container" ... 
+2026-11-29T09:57:14.109Z  INFO 60 --- [WebGoat] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "container"."flyway_schema_history" ...
+[main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "container"."flyway_schema_history" ... 
+2026-11-29T09:57:14.113Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "container": null
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "container": null 
+2026-11-29T09:57:14.140Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "container" to version "1 - init"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "container" to version "1 - init" 
+2026-11-29T09:57:14.164Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "container" to version "2 - email read flag"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "container" to version "2 - email read flag" 
+2026-11-29T09:57:14.176Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "container" to version "3 - allow shared assignments"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "container" to version "3 - allow shared assignments" 
+2026-11-29T09:57:14.177Z  WARN 60 --- [WebGoat] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: no data (SQL State: 02000 - Error Code: -1100)
+[main] WARN  o.f.c.i.s.DefaultSqlScriptExecutor - DB: no data (SQL State: 02000 - Error Code: -1100) 
+2026-11-29T09:57:14.179Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "container", now at version v3 (execution time 00:00.005s)
+[main] INFO  o.f.c.i.c.DbMigrate - Successfully applied 3 migrations to schema "container", now at version v3 (execution time 00:00.005s) 
+[main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR 
+[main] WARN  o.s.b.t.a.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false) 
+[main] INFO  o.s.b.a.e.w.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator' 
+[main] INFO  o.s.b.t.TomcatWebServer - Tomcat started on port 44625 (http) with context path '/WebGoat' 
+[main] INFO  o.o.w.l.r.Rgr22LiveHttpStateTest - Started Rgr22LiveHttpStateTest in 21.376 seconds (process running for 296.938) 
+[main] INFO  o.o.w.c.u.DefaultUserInitializer - Created default admin account 'webgoat-admin' with role WEBGOAT_ADMIN. 
+2026-11-29T09:57:15.175Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7) 
+2026-11-29T09:57:23.142Z  INFO 60 --- [WebGoat] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "webgoat-user"."flyway_schema_history" does not exist yet
+[main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "webgoat-user"."flyway_schema_history" does not exist yet 
+2026-11-29T09:57:23.143Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.393s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 12 migrations (execution time 00:00.393s) 
+2026-11-29T09:57:23.145Z  INFO 60 --- [WebGoat] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "webgoat-user"."flyway_schema_history" ...
+[main] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "webgoat-user"."flyway_schema_history" ... 
+2026-11-29T09:57:23.151Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "webgoat-user": << Empty Schema >>
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "webgoat-user": << Empty Schema >> 
+2026-11-29T09:57:23.170Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2018.09.26.1 - users"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2018.09.26.1 - users" 
+2026-11-29T09:57:23.205Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.25.1 - jwt"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.25.1 - jwt" 
+2026-11-29T09:57:23.227Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.1 - servers"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.1 - servers" 
+2026-11-29T09:57:23.270Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.2 - users"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.2 - users" 
+2026-11-29T09:57:23.323Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.3 - salaries"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.3 - salaries" 
+2026-11-29T09:57:23.347Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.4 - tan"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.4 - tan" 
+2026-11-29T09:57:23.383Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.5 - challenge assignment"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.5 - challenge assignment" 
+2026-11-29T09:57:23.449Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.6 - user system data"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.6 - user system data" 
+2026-11-29T09:57:23.534Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.09.26.7 - employees"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.09.26.7 - employees" 
+2026-11-29T09:57:23.709Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2019.11.10.1 - introduction"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2019.11.10.1 - introduction" 
+2026-11-29T09:57:23.785Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2021.03.13.8 - grant"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2021.03.13.8 - grant" 
+2026-11-29T09:57:23.867Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "webgoat-user" to version "2021.11.03.1 - ac"
+[main] INFO  o.f.c.i.c.DbMigrate - Migrating schema "webgoat-user" to version "2021.11.03.1 - ac" 
+2026-11-29T09:57:23.871Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "webgoat-user", now at version v2021.11.03.1 (execution time 00:00.013s)
+[main] INFO  o.f.c.i.c.DbMigrate - Successfully applied 12 migrations to schema "webgoat-user", now at version v2021.11.03.1 (execution time 00:00.013s) 
+[main] INFO  o.o.w.c.u.DefaultUserInitializer - Created default regular user account 'webgoat-user' and provisioned lessons. 
+2026-11-29T09:57:24.644Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.a.c.c.C.[.[localhost].[/WebGoat]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.a.c.c.C.[.[.[/WebGoat] - Initializing Spring DispatcherServlet 'dispatcherServlet' 
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.s.w.s.DispatcherServlet - Initializing Servlet 'dispatcherServlet' 
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.s.w.s.DispatcherServlet - Completed initialization in 1 ms 
+2026-11-29T09:57:25.287Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7)
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7) 
+2026-11-29T09:57:34.295Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "rgr22-http-c49e40d9"."flyway_schema_history" does not exist yet
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "rgr22-http-c49e40d9"."flyway_schema_history" does not exist yet 
+2026-11-29T09:57:34.296Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.493s)
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbValidate - Successfully validated 12 migrations (execution time 00:00.493s) 
+2026-11-29T09:57:34.297Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "rgr22-http-c49e40d9"."flyway_schema_history" ...
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "rgr22-http-c49e40d9"."flyway_schema_history" ... 
+2026-11-29T09:57:34.303Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Current version of schema "rgr22-http-c49e40d9": << Empty Schema >>
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Current version of schema "rgr22-http-c49e40d9": << Empty Schema >> 
+2026-11-29T09:57:34.332Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2018.09.26.1 - users"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2018.09.26.1 - users" 
+2026-11-29T09:57:34.373Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.25.1 - jwt"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.25.1 - jwt" 
+2026-11-29T09:57:34.400Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.1 - servers"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.1 - servers" 
+2026-11-29T09:57:34.469Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.2 - users"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.2 - users" 
+2026-11-29T09:57:34.543Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.3 - salaries"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.3 - salaries" 
+2026-11-29T09:57:34.574Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.4 - tan"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.4 - tan" 
+2026-11-29T09:57:34.602Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.5 - challenge assignment"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.5 - challenge assignment" 
+2026-11-29T09:57:34.631Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.6 - user system data"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.6 - user system data" 
+2026-11-29T09:57:34.717Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.7 - employees"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.09.26.7 - employees" 
+2026-11-29T09:57:34.795Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2019.11.10.1 - introduction"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2019.11.10.1 - introduction" 
+2026-11-29T09:57:34.864Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2021.03.13.8 - grant"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2021.03.13.8 - grant" 
+2026-11-29T09:57:34.935Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-c49e40d9" to version "2021.11.03.1 - ac"
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-c49e40d9" to version "2021.11.03.1 - ac" 
+2026-11-29T09:57:34.939Z  INFO 60 --- [WebGoat] [1-auto-3-exec-2] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "rgr22-http-c49e40d9", now at version v2021.11.03.1 (execution time 00:00.013s)
+[http-nio-127.0.0.1-auto-3-exec-2] INFO  o.f.c.i.c.DbMigrate - Successfully applied 12 migrations to schema "rgr22-http-c49e40d9", now at version v2021.11.03.1 (execution time 00:00.013s) 
+LIVE-STATE V-04: route=/access-control/users; HTTP=403; actor_schema=true; forbidden_rows=0; full_table_unchanged=true
+LIVE-STATE V-04: route=/access-control/users-admin-fix; HTTP=403; actor_schema=true; forbidden_rows=0; full_table_unchanged=true
+LIVE-STATE AUTHORITY: lesson_admin=true; server_role=WEBGOAT_USER; both_routes=403; inserted_rows=0
+LIVE-STATE V-04 control: same_actor_and_schema=true; admin_read=200; admin_write=200; allowed_rows=1; forbidden_rows=0
+2026-11-29T09:57:35.908Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7)
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:rgr22LiveHttp (HSQL Database Engine 2.7) 
+2026-11-29T09:57:46.180Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "rgr22-http-7e4edbd0"."flyway_schema_history" does not exist yet
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "rgr22-http-7e4edbd0"."flyway_schema_history" does not exist yet 
+2026-11-29T09:57:46.181Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.207s)
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbValidate - Successfully validated 12 migrations (execution time 00:00.207s) 
+2026-11-29T09:57:46.181Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "rgr22-http-7e4edbd0"."flyway_schema_history" ...
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "rgr22-http-7e4edbd0"."flyway_schema_history" ... 
+2026-11-29T09:57:46.184Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Current version of schema "rgr22-http-7e4edbd0": << Empty Schema >>
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Current version of schema "rgr22-http-7e4edbd0": << Empty Schema >> 
+2026-11-29T09:57:46.204Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2018.09.26.1 - users"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2018.09.26.1 - users" 
+2026-11-29T09:57:46.237Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.25.1 - jwt"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.25.1 - jwt" 
+2026-11-29T09:57:46.271Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.1 - servers"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.1 - servers" 
+2026-11-29T09:57:46.319Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.2 - users"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.2 - users" 
+2026-11-29T09:57:46.434Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.3 - salaries"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.3 - salaries" 
+2026-11-29T09:57:46.480Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.4 - tan"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.4 - tan" 
+2026-11-29T09:57:46.503Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.5 - challenge assignment"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.5 - challenge assignment" 
+2026-11-29T09:57:46.523Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.6 - user system data"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.6 - user system data" 
+2026-11-29T09:57:46.562Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.7 - employees"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.09.26.7 - employees" 
+2026-11-29T09:57:46.636Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2019.11.10.1 - introduction"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2019.11.10.1 - introduction" 
+2026-11-29T09:57:46.683Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2021.03.13.8 - grant"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2021.03.13.8 - grant" 
+2026-11-29T09:57:46.712Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Migrating schema "rgr22-http-7e4edbd0" to version "2021.11.03.1 - ac"
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Migrating schema "rgr22-http-7e4edbd0" to version "2021.11.03.1 - ac" 
+2026-11-29T09:57:46.714Z  INFO 60 --- [WebGoat] [1-auto-3-exec-4] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema "rgr22-http-7e4edbd0", now at version v2021.11.03.1 (execution time 00:00.011s)
+[http-nio-127.0.0.1-auto-3-exec-4] INFO  o.f.c.i.c.DbMigrate - Successfully applied 12 migrations to schema "rgr22-http-7e4edbd0", now at version v2021.11.03.1 (execution time 00:00.011s) 
+LIVE-STATE V-02: HTTP=403; same_session=true; own_profile_unchanged=true; other_profile_unchanged=true; own_read_back=200; other_read=403
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 57.70 s -- in org.owasp.webgoat.lessons.rgr22.Rgr22LiveHttpStateTest
+[INFO] Running org.owasp.webgoat.lessons.rgr22.Rgr22VulnerablePrivilegeTest
+2026-11-29T09:57:51.487Z  INFO 60 --- [WebGoat] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7)
+[main] INFO  o.f.c.FlywayExecutor - Database: jdbc:hsqldb:mem:test (HSQL Database Engine 2.7) 
+2026-11-29T09:57:59.971Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 13 migrations (execution time 00:00.176s)
+[main] INFO  o.f.c.i.c.DbValidate - Successfully validated 13 migrations (execution time 00:00.176s) 
+2026-11-29T09:57:59.972Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "test": 2021.11.03.1
+[main] INFO  o.f.c.i.c.DbMigrate - Current version of schema "test": 2021.11.03.1 
+2026-11-29T09:57:59.973Z  INFO 60 --- [WebGoat] [           main] o.f.core.internal.command.DbMigrate      : Schema "test" is up to date. No migration necessary.
+[main] INFO  o.f.c.i.c.DbMigrate - Schema "test" is up to date. No migration necessary. 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet '' 
+[main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms 
+BASELINE V-04: ordinary_actor=true; POST=200; persisted_admin=true; read_back=200; platform_role_unchanged=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.178 s -- in org.owasp.webgoat.lessons.rgr22.Rgr22VulnerablePrivilegeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  06:29 min
+[INFO] Finished at: 2026-11-29T09:58:01Z
+[INFO] ------------------------------------------------------------------------

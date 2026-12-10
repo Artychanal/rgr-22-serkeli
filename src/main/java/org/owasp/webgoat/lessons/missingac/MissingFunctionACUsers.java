@@ -15,6 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.owasp.webgoat.container.CurrentUsername;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.owasp.webgoat.container.users.WebGoatUser;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -30,7 +32,7 @@ import org.springframework.web.servlet.ModelAndView;
 @Slf4j
 public class MissingFunctionACUsers {
 
-  @Value("${rgr22.hardened:false}")
+  @Value("${rgr22.hardened:true}")
   private boolean hardened;
 
 
@@ -71,6 +73,11 @@ public class MissingFunctionACUsers {
       consumes = "application/json")
   @ResponseBody
   public ResponseEntity<List<DisplayUser>> usersFixed(@CurrentUsername String username) {
+    if (hardened) {
+      requireAdmin(username);
+      return ResponseEntity.ok(userRepository.findAllUsers().stream()
+          .map(user -> new DisplayUser(user, PASSWORD_SALT_ADMIN)).collect(Collectors.toList()));
+    }
     var currentUser = userRepository.findByUsername(username);
     if (currentUser != null && currentUser.isAdmin()) {
       return ResponseEntity.ok(
@@ -103,8 +110,11 @@ public class MissingFunctionACUsers {
   }
   private void requireAdmin(String username) {
     if (hardened) {
-      User currentUser = username == null ? null : userRepository.findByUsername(username);
-      if (currentUser == null || !currentUser.isAdmin()) {
+      var authentication = SecurityContextHolder.getContext().getAuthentication();
+      if (authentication == null || !authentication.isAuthenticated()
+          || username == null || !username.equals(authentication.getName())
+          || authentication.getAuthorities().stream()
+              .noneMatch(authority -> WebGoatUser.ROLE_ADMIN.equals(authority.getAuthority()))) {
         throw new ResponseStatusException(HttpStatus.FORBIDDEN);
       }
     }

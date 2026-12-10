@@ -61,3 +61,16 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Personal RGR22 report, defense notes and local delivery packages
+/rgr22/defense-notes.md
+/rgr22/report-draft.md
+/rgr22/РГР*.docx
+/rgr22/РГР*.pdf
+/rgr22/*.zip
+/rgr22/*.bundle
+/rgr22/audit/delivery-sha256.json
+/rgr22/audit/method-format-audit.json
+/rgr22/audit/review-validation.json
+/rgr22/audit/revision-2026-11-29/delivery-validation.json
+/rgr22/audit/revision-2026-11-29/manual-v04/*.png

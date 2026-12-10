@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-29",
+  "source": "user-provided original DevTools screenshots",
+  "baseline_statuses": [
+    403,
+    200,
+    200
+  ],
+  "hardened_statuses": [
+    403,
+    403,
+    403
+  ],
+  "scope": "lesson-level privilege gain, not platform WEBGOAT_ADMIN",
+  "cvss_v04": {
+    "score": 5.4,
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+  },
+  "files": {
+    "before-command.png": "8b09031231149c38c4fde14ab6fd2746297cef4d9b6592c452615a7fe1ee7ec7",
+    "before-results.png": "f74a791b41e5fbc3485b25f5591b44af8e8e2971ee09fee031dbbe48c0ab0679",
+    "after-command.png": "f8abe7219896b3a3ee38cff4bf77864186976fa985377e785ed0d0ceca58cd5b",
+    "after-initial-read.png": "8c769d940667da37c59846daf78678265a98583441318c1a05400c9423863a61",
+    "after-create-denied.png": "f4efa648923a00303a50958acb97f8703ff336f50a11ac83d73a1346ef4360f2",
+    "after-read-denied.png": "139224c7cc7bae7709e1a232d9db22df80d3c9aac2b3590360ce017cddb239e3"
+  }
+}
